@@ -83,7 +83,7 @@ export default function GraduationModal({ isOpen, onClose }: GraduationModalProp
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="absolute top-6 right-6 p-2 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-full transition-all border border-slate-700 z-20"
+              className="absolute top-6 right-6 p-2 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-full transition-all border border-slate-700 z-50"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
@@ -109,16 +109,16 @@ export default function GraduationModal({ isOpen, onClose }: GraduationModalProp
                 </div>
                 
                 {/* Tab Switcher */}
-                <div className="flex bg-slate-900 border border-slate-800 p-1.5 rounded-2xl shrink-0 self-start md:self-center">
+                <div className="flex flex-wrap w-full sm:w-auto bg-slate-900 border border-slate-800 p-1.5 rounded-2xl shrink-0 justify-center">
                   <button
                     onClick={() => setActiveTab("dashboard")}
-                    className={`flex items-center gap-2 px-4 py-2 text-xs md:text-sm font-bold rounded-xl transition-all ${activeTab === "dashboard" ? "bg-blue-500 text-white shadow-lg shadow-blue-500/20" : "text-slate-400 hover:text-white"}`}
+                    className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 text-xs md:text-sm font-bold rounded-xl transition-all ${activeTab === "dashboard" ? "bg-blue-500 text-white shadow-lg shadow-blue-500/20" : "text-slate-400 hover:text-white"}`}
                   >
                     <BarChart3 className="w-4 h-4" /> Semester Dashboard
                   </button>
                   <button
                     onClick={() => setActiveTab("documents")}
-                    className={`flex items-center gap-2 px-4 py-2 text-xs md:text-sm font-bold rounded-xl transition-all ${activeTab === "documents" ? "bg-blue-500 text-white shadow-lg shadow-blue-500/20" : "text-slate-400 hover:text-white"}`}
+                    className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 text-xs md:text-sm font-bold rounded-xl transition-all ${activeTab === "documents" ? "bg-blue-500 text-white shadow-lg shadow-blue-500/20" : "text-slate-400 hover:text-white"}`}
                   >
                     <FileText className="w-4 h-4" /> Official Documents
                   </button>
@@ -126,7 +126,7 @@ export default function GraduationModal({ isOpen, onClose }: GraduationModalProp
               </div>
 
               {/* Student Meta Details */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-slate-950/40 border border-slate-800/80 rounded-2xl p-4 md:p-6 mb-8 text-xs md:text-sm font-medium">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-slate-950/40 border border-slate-800/80 rounded-2xl p-4 md:p-6 mb-8 text-xs md:text-sm font-medium">
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase tracking-wider mb-1">Candidate</span>
                   <span className="text-white font-bold flex items-center gap-1.5"><User className="w-3.5 h-3.5 text-slate-400" /> ADARSH PATHAK</span>
@@ -148,9 +148,9 @@ export default function GraduationModal({ isOpen, onClose }: GraduationModalProp
               {/* Content Panels */}
               <div>
                 {activeTab === "dashboard" ? (
-                  <div className="flex flex-col lg:flex-row gap-8 items-stretch">
+                  <div className="flex flex-col lg:flex-row gap-8 items-start">
                     {/* Semester Cards Grid */}
-                    <div className="w-full lg:w-3/4 grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[50vh] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-slate-800">
+                    <div className="w-full lg:w-3/4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {semesterRecords.map((sem) => (
                         <div key={sem.number} className="bg-slate-900/50 hover:bg-slate-900 border border-slate-800/80 hover:border-slate-700/80 rounded-2xl p-5 transition-all flex flex-col justify-between group">
                           <div>

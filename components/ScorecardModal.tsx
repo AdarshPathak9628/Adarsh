@@ -109,7 +109,7 @@ export default function ScorecardModal({ isOpen, onClose, grade }: ScorecardModa
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="absolute top-6 right-6 p-2 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-full transition-all border border-slate-700 z-10"
+              className="absolute top-6 right-6 p-2 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-full transition-all border border-slate-700 z-50"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
