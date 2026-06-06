@@ -89,7 +89,7 @@ export default function ScorecardModal({ isOpen, onClose, grade }: ScorecardModa
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto"
+          className="fixed inset-0 z-[9999] overflow-y-auto bg-slate-950/80 backdrop-blur-md flex justify-center p-4 md:p-10"
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
@@ -100,7 +100,7 @@ export default function ScorecardModal({ isOpen, onClose, grade }: ScorecardModa
             animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ scale: 0.95, y: 20, opacity: 0 }}
             transition={{ type: "spring", duration: 0.5 }}
-            className="relative w-full max-w-4xl bg-slate-900/90 dark:bg-slate-950/95 border border-slate-800 text-slate-100 rounded-[2.5rem] shadow-[0_0_50px_rgba(0,0,0,0.8)] overflow-hidden my-8 pointer-events-auto"
+            className="relative w-full max-w-4xl bg-slate-900/90 dark:bg-slate-950/95 border border-slate-800 text-slate-100 rounded-[2.5rem] shadow-[0_0_50px_rgba(0,0,0,0.8)] overflow-hidden my-auto pointer-events-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Colored Bar */}

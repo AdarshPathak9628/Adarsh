@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 const Scene = dynamic(() => import("@/components/Scene"), { ssr: false });
 import CertificatesModal from "@/components/CertificatesModal";
+import GraduationModal from "@/components/GraduationModal";
 import { useTheme } from "next-themes";
 import Lenis from "lenis";
 import { Phone, Mail, Linkedin, Instagram, ArrowRight, CheckCircle2, Award, Github, Eye, Sun, Moon } from "lucide-react";
@@ -16,14 +17,6 @@ import ScorecardModal from "@/components/ScorecardModal";
 import bscProvisional from "@/src/assets/images/Bsc_Provisional_Degree.jpg";
 import bscCharacter from "@/src/assets/images/Bsc_Chracter_Certificate.jpg";
 import bscMigration from "@/src/assets/images/Bsc_Migration.jpg";
-import sem1 from "@/src/assets/images/1st_Sem.jpg";
-import sem2 from "@/src/assets/images/2nd_Sem.jpg";
-import sem3 from "@/src/assets/images/3rd_Sem.jpg";
-import sem4 from "@/src/assets/images/4th_Sem.jpg";
-import sem5 from "@/src/assets/images/5th_Sem.jpg";
-import sem6 from "@/src/assets/images/6th_Sem.jpg";
-import sem7 from "@/src/assets/images/7th_Sem.jpg";
-import sem8 from "@/src/assets/images/8th_Sem.jpg";
 import oLevelCert from "@/src/assets/images/O_Level.jpg";
 import arudanCert from "@/src/assets/images/Auradhan.jpg";
 
@@ -41,6 +34,7 @@ export default function Portfolio() {
     isOpen: false,
     grade: null
   });
+  const [isGradModalOpen, setIsGradModalOpen] = useState(false);
 
   const openCertAlbum = (albumId: string) => {
     setInitialAlbumId(albumId);
@@ -207,25 +201,9 @@ export default function Portfolio() {
                 <div className="flex justify-between items-start mb-2">
                   <h3 className="text-2xl md:text-4xl font-bold text-foreground">B.Sc + B.Ed</h3>
                   <button 
-                    onClick={() => setEduLightboxData({
-                      isOpen: true,
-                      title: "B.Sc + B.Ed Integrated Degree",
-                      images: [
-                        { src: bscProvisional, caption: "Successfully completed Integrated BSc + B.Ed. from Shri Krishna University, demonstrating multi-disciplinary excellence." },
-                        { src: bscCharacter, caption: "Officially recognized for exemplary conduct, integrity, and disciplined professional behavior during the 4-year integrated program." },
-                        { src: bscMigration, caption: "Academic migration credentials facilitating a smooth transition from Shri Krishna University to higher postgraduate studies (MCA)." },
-                        { src: sem1, caption: "Semester 1: Foundation in Mathematics and core Science subjects, establishing academic rigor." },
-                        { src: sem2, caption: "Semester 2: Advanced calculus and analytical physics, deepening technical understanding." },
-                        { src: sem3, caption: "Semester 3: Focused on complex algebraic structures and integrated science modeling." },
-                        { src: sem4, caption: "Semester 4: Continued growth in mathematical analysis and evidence-based scientific methods." },
-                        { src: sem5, caption: "Semester 5: High-level specialization in mathematics and educational psychology fundamentals." },
-                        { src: sem6, caption: "Semester 6: Advanced academic research and specialized science-education curriculum design." },
-                        { src: sem7, caption: "Semester 7: Completed 5-6 months of professional teaching training, enhancing mentorship, public speaking, and complex concept simplified-delivery skills." },
-                        { src: sem8, caption: "Semester 8: Final professional training and academic synthesis, concluding the Integrated degree with excellence." }
-                      ]
-                    })}
+                    onClick={() => setIsGradModalOpen(true)}
                     className="p-3 bg-card hover:bg-cyan-500/20 border border-border rounded-full transition-all duration-500 text-cyan-600 dark:text-cyan-400 hover:scale-110"
-                    title="View Certificates & Marksheets"
+                    title="View Academic Dashboard"
                   >
                     <Eye className="w-6 h-6" />
                   </button>
@@ -564,6 +542,10 @@ export default function Portfolio() {
         isOpen={scorecardModalData.isOpen}
         onClose={() => setScorecardModalData({ ...scorecardModalData, isOpen: false })}
         grade={scorecardModalData.grade}
+      />
+      <GraduationModal
+        isOpen={isGradModalOpen}
+        onClose={() => setIsGradModalOpen(false)}
       />
       <CertificatesModal 
         isOpen={isCertModalOpen} 
