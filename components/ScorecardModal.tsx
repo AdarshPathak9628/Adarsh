@@ -118,7 +118,7 @@ export default function ScorecardModal({ isOpen, onClose, grade }: ScorecardModa
             {/* Watermark Grid Background */}
             <div className="absolute inset-0 pointer-events-none opacity-[0.03] bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:24px_24px] z-0" />
 
-            <div className="relative p-6 md:p-10 z-10 max-h-[85vh] overflow-y-auto">
+            <div className="relative p-6 md:p-10 z-10 max-h-[85vh] overflow-y-auto no-scrollbar">
               {/* Header Badge */}
               <div className="flex justify-center md:justify-start mb-6">
                 <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-full text-xs font-bold uppercase tracking-wider">

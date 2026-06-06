@@ -160,3 +160,12 @@
   background: rgba(34, 211, 238, 0.2); /* cyan-400 with opacity */
   color: #fff;
 }
+
+/* Hide scrollbar utility class */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
