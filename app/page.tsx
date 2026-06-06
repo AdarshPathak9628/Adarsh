@@ -12,8 +12,7 @@ import Image from "next/image";
 import EduLightbox from "@/components/EduLightbox";
 
 // Academic Assets
-import cert10th from "@/src/assets/images/10th.jpg";
-import cert12th from "@/src/assets/images/12th.jpg";
+import ScorecardModal from "@/components/ScorecardModal";
 import bscProvisional from "@/src/assets/images/Bsc_Provisional_Degree.jpg";
 import bscCharacter from "@/src/assets/images/Bsc_Chracter_Certificate.jpg";
 import bscMigration from "@/src/assets/images/Bsc_Migration.jpg";
@@ -37,6 +36,10 @@ export default function Portfolio() {
     isOpen: false,
     images: [],
     title: ""
+  });
+  const [scorecardModalData, setScorecardModalData] = useState<{ isOpen: boolean; grade: "10th" | "12th" | null }>({
+    isOpen: false,
+    grade: null
   });
 
   const openCertAlbum = (albumId: string) => {
@@ -278,16 +281,12 @@ export default function Portfolio() {
                   <div className="flex justify-between items-start mb-1">
                     <h3 className="text-xl md:text-2xl font-bold text-foreground">12th Grade (Intermediate)</h3>
                     <button 
-                      onClick={() => setEduLightboxData({
+                      onClick={() => setScorecardModalData({
                         isOpen: true,
-                        title: "12th Grade Certificate",
-                        images: [{
-                          src: cert12th,
-                          caption: "Completed senior secondary education while leading as the Kabaddi Team Captain, balancing academics and leadership."
-                        }]
+                        grade: "12th"
                       })}
                       className="p-2 bg-card hover:bg-cyan-500/20 border border-border rounded-full transition-all duration-500 text-cyan-600 dark:text-cyan-400 hover:scale-110"
-                      title="View Certificate"
+                      title="View Scorecard"
                     >
                       <Eye className="w-5 h-5" />
                     </button>
@@ -299,16 +298,12 @@ export default function Portfolio() {
                   <div className="flex justify-between items-start mb-1">
                     <h3 className="text-xl md:text-2xl font-bold text-foreground">10th Grade (High School)</h3>
                     <button 
-                      onClick={() => setEduLightboxData({
+                      onClick={() => setScorecardModalData({
                         isOpen: true,
-                        title: "10th Grade Certificate",
-                        images: [{
-                          src: cert10th,
-                          caption: "Strong academic foundation from St. Anthony's, Pratapgarh, rooted in discipline and excellence."
-                        }]
+                        grade: "10th"
                       })}
                       className="p-2 bg-card hover:bg-cyan-500/20 border border-border rounded-full transition-all duration-500 text-cyan-600 dark:text-cyan-400 hover:scale-110"
-                      title="View Certificate"
+                      title="View Scorecard"
                     >
                       <Eye className="w-5 h-5" />
                     </button>
@@ -564,6 +559,11 @@ export default function Portfolio() {
         onClose={() => setEduLightboxData({ ...eduLightboxData, isOpen: false })}
         images={eduLightboxData.images}
         title={eduLightboxData.title}
+      />
+      <ScorecardModal
+        isOpen={scorecardModalData.isOpen}
+        onClose={() => setScorecardModalData({ ...scorecardModalData, isOpen: false })}
+        grade={scorecardModalData.grade}
       />
       <CertificatesModal 
         isOpen={isCertModalOpen} 
