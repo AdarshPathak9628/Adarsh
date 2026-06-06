@@ -290,14 +290,6 @@ export default function GraduationModal({ isOpen, onClose }: GraduationModalProp
                 )}
               </div>
 
-              {/* Secure Footer */}
-              <div className="mt-8 pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center gap-4 text-[10px] md:text-xs text-slate-500 font-medium">
-                <Info className="w-5 h-5 text-blue-500 flex-shrink-0" />
-                <p className="leading-relaxed text-center sm:text-left">
-                  This portal protects academic document security. Scanned biometric details and sensitive semester marksheet copies have been deleted to comply with confidentiality mandates. This visual dashboard accurately represents verified credit metrics as reported by Shri Krishna University registrar.
-                </p>
-              </div>
-
             </div>
           </motion.div>
         </motion.div>

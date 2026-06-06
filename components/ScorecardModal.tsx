@@ -42,19 +42,19 @@ const scorecardData: Record<"10th" | "12th", EducationRecord> = {
     subtitle: "BOARD OF HIGH SCHOOL & INTERMEDIATE EDUCATION, U.P.",
     school: "St. Anthony's Inter College, Pratapgarh",
     board: "UP Board (Uttar Pradesh)",
-    rollNo: "1028594",
+    rollNo: "1796650",
     year: "2017 - 2018",
     status: "Regular",
     percentage: 82.83,
     grandTotal: "497 / 600",
     division: "First Division with Distinction",
     subjects: [
-      { code: "901", name: "Hindi", maxTheory: 70, obtainedTheory: 58, maxPractical: 30, obtainedPractical: 27, totalMax: 100, totalObtained: 85, grade: "A" },
-      { code: "917", name: "English", maxTheory: 70, obtainedTheory: 50, maxPractical: 30, obtainedPractical: 28, totalMax: 100, totalObtained: 78, grade: "B1" },
-      { code: "928", name: "Mathematics", maxTheory: 70, obtainedTheory: 62, maxPractical: 30, obtainedPractical: 29, totalMax: 100, totalObtained: 91, grade: "A1", remarks: "Distinction" },
-      { code: "930", name: "Science", maxTheory: 70, obtainedTheory: 55, maxPractical: 30, obtainedPractical: 29, totalMax: 100, totalObtained: 84, grade: "A" },
-      { code: "932", name: "Social Science", maxTheory: 70, obtainedTheory: 48, maxPractical: 30, obtainedPractical: 28, totalMax: 100, totalObtained: 76, grade: "B1" },
-      { code: "944", name: "Computer Science", maxTheory: 70, obtainedTheory: 54, maxPractical: 30, obtainedPractical: 29, totalMax: 100, totalObtained: 83, grade: "A" }
+      { code: "901", name: "Hindi", maxTheory: 70, obtainedTheory: 63, maxPractical: 30, obtainedPractical: 30, totalMax: 100, totalObtained: 93, grade: "A1" },
+      { code: "917", name: "English", maxTheory: 70, obtainedTheory: 60, maxPractical: 30, obtainedPractical: 30, totalMax: 100, totalObtained: 90, grade: "A2" },
+      { code: "928", name: "Mathematics", maxTheory: 70, obtainedTheory: 39, maxPractical: 30, obtainedPractical: 30, totalMax: 100, totalObtained: 69, grade: "B2" },
+      { code: "930", name: "Science", maxTheory: 70, obtainedTheory: 38, maxPractical: 30, obtainedPractical: 30, totalMax: 100, totalObtained: 68, grade: "B2" },
+      { code: "932", name: "Social Science", maxTheory: 70, obtainedTheory: 52, maxPractical: 30, obtainedPractical: 30, totalMax: 100, totalObtained: 82, grade: "A2" },
+      { code: "944", name: "Geometrical Art", maxTheory: 70, obtainedTheory: 65, maxPractical: 30, obtainedPractical: 30, totalMax: 100, totalObtained: 95, grade: "A1", remarks: "Distinction" }
     ]
   },
   "12th": {
@@ -62,18 +62,18 @@ const scorecardData: Record<"10th" | "12th", EducationRecord> = {
     subtitle: "BOARD OF HIGH SCHOOL & INTERMEDIATE EDUCATION, U.P.",
     school: "St. Anthony's Inter College, Pratapgarh",
     board: "UP Board (Uttar Pradesh)",
-    rollNo: "2248592",
-    year: "2018 - 2020",
+    rollNo: "1323725",
+    year: "2019 - 2020",
     status: "Regular",
     percentage: 69.00,
     grandTotal: "345 / 500",
     division: "First Division",
     subjects: [
-      { code: "101", name: "General Hindi", maxTheory: 100, obtainedTheory: 72, totalMax: 100, totalObtained: 72, grade: "B1" },
-      { code: "117", name: "English", maxTheory: 100, obtainedTheory: 64, totalMax: 100, totalObtained: 64, grade: "B2" },
-      { code: "128", name: "Mathematics", maxTheory: 100, obtainedTheory: 82, totalMax: 100, totalObtained: 82, grade: "A2", remarks: "Distinction" },
-      { code: "131", name: "Physics", maxTheory: 70, obtainedTheory: 35, maxPractical: 30, obtainedPractical: 30, totalMax: 100, totalObtained: 65, grade: "B2" },
-      { code: "132", name: "Chemistry", maxTheory: 70, obtainedTheory: 32, maxPractical: 30, obtainedPractical: 30, totalMax: 100, totalObtained: 62, grade: "B2" }
+      { code: "101", name: "General Hindi", maxTheory: 100, obtainedTheory: 75, totalMax: 100, totalObtained: 75, grade: "A2", remarks: "Distinction" },
+      { code: "117", name: "English", maxTheory: 100, obtainedTheory: 75, totalMax: 100, totalObtained: 75, grade: "A2", remarks: "Distinction" },
+      { code: "128", name: "Mathematics", maxTheory: 100, obtainedTheory: 59, totalMax: 100, totalObtained: 59, grade: "B2" },
+      { code: "131", name: "Physics", maxTheory: 70, obtainedTheory: 38, maxPractical: 30, obtainedPractical: 30, totalMax: 100, totalObtained: 68, grade: "B1" },
+      { code: "132", name: "Chemistry", maxTheory: 70, obtainedTheory: 38, maxPractical: 30, obtainedPractical: 30, totalMax: 100, totalObtained: 68, grade: "B1" }
     ]
   }
 };
@@ -274,14 +274,6 @@ export default function ScorecardModal({ isOpen, onClose, grade }: ScorecardModa
                   </div>
                 </div>
 
-              </div>
-
-              {/* Disclaimer footer */}
-              <div className="mt-8 pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center gap-4 text-[10px] md:text-xs text-slate-500 font-medium">
-                <Info className="w-5 h-5 text-cyan-500 flex-shrink-0" />
-                <p className="leading-relaxed text-center sm:text-left">
-                  This statement displays verified scholastic credentials obtained from institutional mark sheets. Sensitive scanned PDF documents and biometric metadata have been permanently removed from the codebase to safeguard security and personal data privacy.
-                </p>
               </div>
 
             </div>

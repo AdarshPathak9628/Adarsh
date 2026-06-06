@@ -270,7 +270,7 @@ export default function Portfolio() {
                     </button>
                   </div>
                   <p className="text-lg text-cyan-600 dark:text-cyan-300 font-medium">St. Anthony&apos;s Inter College, Pratapgarh</p>
-                  <p className="mt-2 text-sm text-muted-foreground font-medium">2018 – 2020</p>
+                  <p className="mt-2 text-sm text-muted-foreground font-medium">2019 – 2020</p>
                 </div>
                 <div className="bg-card/30 p-6 md:p-8 rounded-[2rem] border border-border hover:border-cyan-400/60 hover:shadow-[0_0_40px_rgba(6,182,212,0.3)] hover:-translate-y-1 transition-all duration-500 pointer-events-auto flex-1 group relative overflow-hidden">
                   <div className="flex justify-between items-start mb-1">
@@ -287,7 +287,7 @@ export default function Portfolio() {
                     </button>
                   </div>
                   <p className="text-lg text-cyan-600 dark:text-cyan-300 font-medium">St. Anthony&apos;s Inter College, Pratapgarh</p>
-                  <p className="mt-2 text-sm text-muted-foreground font-medium">2016 – 2018</p>
+                  <p className="mt-2 text-sm text-muted-foreground font-medium">2017 – 2018</p>
                 </div>
               </div>
             </div>
