@@ -5,54 +5,94 @@ import * as React from "react"
 // Safeguard window.matchMedia from returning undefined, being missing, or returning objects missing addListener/removeListener
 if (typeof window !== "undefined") {
   try {
+    // 1. Patch MediaQueryList prototype if possible to add deprecated addListener/removeListener using modern addEventListener
+    if (window.MediaQueryList && window.MediaQueryList.prototype) {
+      if (typeof window.MediaQueryList.prototype.addListener !== "function") {
+        try {
+          Object.defineProperty(window.MediaQueryList.prototype, "addListener", {
+            value: function (listener: any) {
+              if (typeof this.addEventListener === "function") {
+                this.addEventListener("change", listener);
+              }
+            },
+            writable: true,
+            configurable: true,
+          });
+        } catch (err) {}
+      }
+      if (typeof window.MediaQueryList.prototype.removeListener !== "function") {
+        try {
+          Object.defineProperty(window.MediaQueryList.prototype, "removeListener", {
+            value: function (listener: any) {
+              if (typeof this.removeEventListener === "function") {
+                this.removeEventListener("change", listener);
+              }
+            },
+            writable: true,
+            configurable: true,
+          });
+        } catch (err) {}
+      }
+    }
+
+    // 2. Safeguard window.matchMedia itself
     const originalMatchMedia = window.matchMedia;
     const patchedMatchMedia = function (query: string) {
-      try {
-        const mql = originalMatchMedia ? originalMatchMedia.call(window, query) : null;
-        if (mql) {
-          // If the media query list object exists but is missing addListener or removeListener (common in some modern browsers/extensions/sandboxes)
-          if (typeof mql.addListener !== "function" || typeof mql.removeListener !== "function") {
-            return new Proxy(mql, {
-              get(target, prop, receiver) {
-                if (prop === "addListener") {
-                  return target.addListener || function (listener: any) {
-                    if (typeof target.addEventListener === "function") {
-                      target.addEventListener("change", listener);
-                    }
-                  };
-                }
-                if (prop === "removeListener") {
-                  return target.removeListener || function (listener: any) {
-                    if (typeof target.removeEventListener === "function") {
-                      target.removeEventListener("change", listener);
-                    }
-                  };
-                }
-                const val = (target as any)[prop];
-                return typeof val === "function" ? val.bind(target) : val;
-              }
-            });
-          }
-          return mql;
+      let mql: any = null;
+      if (originalMatchMedia) {
+        try {
+          mql = originalMatchMedia.call(window, query);
+        } catch (e) {
+          try {
+            mql = originalMatchMedia(query);
+          } catch (e2) {}
         }
-      } catch (e) {
-        console.warn("Error calling original matchMedia:", e);
       }
 
-      // Fallback object if mql is null/undefined or throws an error
+      if (mql) {
+        // Fallback checks on the mql instance itself
+        if (typeof mql.addListener !== "function") {
+          try {
+            Object.defineProperty(mql, "addListener", {
+              value: function (listener: any) {
+                if (typeof this.addEventListener === "function") {
+                  this.addEventListener("change", listener);
+                }
+              },
+              writable: true,
+              configurable: true,
+            });
+          } catch (err) {}
+        }
+        if (typeof mql.removeListener !== "function") {
+          try {
+            Object.defineProperty(mql, "removeListener", {
+              value: function (listener: any) {
+                if (typeof this.removeEventListener === "function") {
+                  this.removeEventListener("change", listener);
+                }
+              },
+              writable: true,
+              configurable: true,
+            });
+          } catch (err) {}
+        }
+        return mql;
+      }
+
+      // Complete fallback object if originalMatchMedia was not defined or failed completely
       return {
         matches: false,
         media: query,
         onchange: null,
-        addListener: () => {},
-        removeListener: () => {},
-        addEventListener: () => {},
-        removeEventListener: () => {},
-        dispatchEvent: () => false,
+        addListener: function () {},
+        removeListener: function () {},
+        addEventListener: function () {},
+        removeEventListener: function () {},
+        dispatchEvent: function () { return false; },
       } as any;
     };
 
-    // Use Object.defineProperty to bypass potential read-only / non-writable restrictions on window.matchMedia
     Object.defineProperty(window, "matchMedia", {
       value: patchedMatchMedia,
       writable: true,
@@ -62,6 +102,7 @@ if (typeof window !== "undefined") {
     console.warn("Failed to patch matchMedia:", e);
   }
 }
+
 
 import { ThemeProvider as NextThemesProvider } from "next-themes"
 import { type ThemeProviderProps } from "next-themes"

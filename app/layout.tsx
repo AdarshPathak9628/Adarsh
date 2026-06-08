@@ -38,6 +38,110 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                if (typeof window !== 'undefined') {
+                  // 1. Patch MediaQueryList prototype if possible to add deprecated addListener/removeListener
+                  if (window.MediaQueryList && window.MediaQueryList.prototype) {
+                    if (typeof window.MediaQueryList.prototype.addListener !== 'function') {
+                      try {
+                        Object.defineProperty(window.MediaQueryList.prototype, 'addListener', {
+                          value: function (listener) {
+                            if (typeof this.addEventListener === 'function') {
+                              this.addEventListener('change', listener);
+                            }
+                          },
+                          writable: true,
+                          configurable: true
+                        });
+                      } catch (err) {}
+                    }
+                    if (typeof window.MediaQueryList.prototype.removeListener !== 'function') {
+                      try {
+                        Object.defineProperty(window.MediaQueryList.prototype, 'removeListener', {
+                          value: function (listener) {
+                            if (typeof this.removeEventListener === 'function') {
+                              this.removeEventListener('change', listener);
+                            }
+                          },
+                          writable: true,
+                          configurable: true
+                        });
+                      } catch (err) {}
+                    }
+                  }
+
+                  // 2. Safeguard window.matchMedia
+                  const originalMatchMedia = window.matchMedia;
+                  const patchedMatchMedia = function (query) {
+                    let mql = null;
+                    if (originalMatchMedia) {
+                      try {
+                        mql = originalMatchMedia.call(window, query);
+                      } catch (e) {
+                        try {
+                          mql = originalMatchMedia(query);
+                        } catch (e2) {}
+                      }
+                    }
+
+                    if (mql) {
+                      // Fallback checks on the mql instance itself
+                      if (typeof mql.addListener !== 'function') {
+                        try {
+                          Object.defineProperty(mql, 'addListener', {
+                            value: function (listener) {
+                              if (typeof this.addEventListener === 'function') {
+                                this.addEventListener('change', listener);
+                              }
+                            },
+                            writable: true,
+                            configurable: true
+                          });
+                        } catch (err) {}
+                      }
+                      if (typeof mql.removeListener !== 'function') {
+                        try {
+                          Object.defineProperty(mql, 'removeListener', {
+                            value: function (listener) {
+                              if (typeof this.removeEventListener === 'function') {
+                                this.removeEventListener('change', listener);
+                              }
+                            },
+                            writable: true,
+                            configurable: true
+                          });
+                        } catch (err) {}
+                      }
+                      return mql;
+                    }
+
+                    return {
+                      matches: false,
+                      media: query,
+                      onchange: null,
+                      addListener: function () {},
+                      removeListener: function () {},
+                      addEventListener: function () {},
+                      removeEventListener: function () {},
+                      dispatchEvent: function () { return false; },
+                    };
+                  };
+
+                  Object.defineProperty(window, 'matchMedia', {
+                    value: patchedMatchMedia,
+                    writable: true,
+                    configurable: true,
+                  });
+                }
+              } catch (e) {}
+            `
+          }}
+        />
+      </head>
       <body className={`font-sans ${inter.variable} antialiased select-none`}>
         <ThemeProvider
           attribute="class"

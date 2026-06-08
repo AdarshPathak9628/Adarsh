@@ -112,11 +112,8 @@ export default function Portfolio() {
 
         {/* Zone 1: North (Hero) */}
         <section className="min-h-screen w-full flex items-center justify-center pointer-events-none px-4 py-20 relative">
-          <motion.div 
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            className="text-center p-6 md:p-12 bg-card/50 backdrop-blur-xl rounded-[3rem] border border-border shadow-[0_8px_32px_0_rgba(0,0,0,0.1)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.5)] max-w-4xl w-full mx-4"
+          <div 
+            className="text-center p-6 md:p-12 bg-card/50 backdrop-blur-xl rounded-[3rem] border border-border shadow-[0_8px_32px_0_rgba(0,0,0,0.1)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.5)] max-w-4xl w-full mx-4 animate-fade-in-up"
           >
             <h1 className="text-4xl sm:text-6xl md:text-8xl font-black bg-clip-text text-transparent bg-gradient-to-br from-foreground via-foreground/80 to-muted-foreground drop-shadow-2xl tracking-tight">
               Adarsh Pathak
@@ -144,7 +141,7 @@ export default function Portfolio() {
                 View Credentials
               </button>
             </div>
-          </motion.div>
+          </div>
         </section>
 
         {/* Zone 1.5: About Me (Deep Story) */}
