@@ -463,6 +463,11 @@ export default function Portfolio() {
                   "Implemented eight token-authenticated REST API endpoints for medicine CRUD, daily schedules, dose tracking, and monthly history using UUID models, serializers, Django ORM, persistent sessions, and dynamic dose-status updates.",
                   "Extended the work into the IICTDS-2026 four-layer local-first IoMT framework with digitally signed schedules, sensor-based access monitoring, emergency SOS alerts, and Monte Carlo evaluation of 50 virtual users over 30 days and 1,000 iterations."
                 ]},
+                { title: "Smart LabGuard", image: null, tech: "PYTHON, YOLO26 (ULTRALYTICS), OPENCV, FASTAPI, GOOGLE COLAB, ROBOFLOW, MQTT, NTFY, WOKWI", period: "Dec 2026", repo: "AI-LabGuard", liveUrl: null, featured: false, bullets: [
+                  "Detects goggles, gloves, and lab coats from a camera feed using YOLO26 and OpenCV with CLAHE preprocessing.",
+                  "Applies a safety rule engine over the last 10 frames to classify status as SAFE, WARNING, or HIGH RISK.",
+                  "Sends phone alerts through ntfy and MQTT alerts to a virtual ESP32 in Wokwi."
+                ]},
                 { title: "3D Interactive Developer Portfolio", image: null, tech: "NEXT.JS, THREE.JS, TAILWIND CSS, VERCEL", period: "Oct 2025 – Jan 2026", repo: null, liveUrl: "https://adarsh-tau.vercel.app/", featured: false, bullets: [
                   "Built a 3D interactive portfolio with Next.js, Three.js, custom canvas visuals, and a warm-cream editorial UI.",
                   "Implemented a one-time welcome voice intro transitioning into looping ambient flute audio with a navbar master Mute control.",
