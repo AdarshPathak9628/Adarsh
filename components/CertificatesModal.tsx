@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Award, ChevronLeft, ChevronRight, LayoutGrid, Info } from "lucide-react";
+import { X, Award, ChevronLeft, ChevronRight, LayoutGrid, Info, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import type { StaticImageData } from "next/image";
 
@@ -35,6 +35,9 @@ import cccCert from "../src/assets/images/CCC.jpg";
 import ieeeCert from "../src/assets/images/IEEE.jpg";
 import tallyCert from "../src/assets/images/Tally.jpg";
 import ideathonCert from "../src/assets/images/Ideathon.jpg";
+import neoColabJava from "../src/assets/images/Neo_Colab_Java.png";
+import oLevelCert from "../src/assets/images/O_Level.jpg";
+import arudanCert from "../src/assets/images/Auradhan.jpg";
 
 interface CertificatesModalProps {
   isOpen: boolean;
@@ -56,8 +59,10 @@ interface AlbumGroup {
   images: CertImage[];
   previewText?: string;
   date: string;
+  verificationUrl?: string;
 }
 
+// TODO: Add exact official credential verification URLs; none are present in the repository.
 const certificateGroups: AlbumGroup[] = [
   {
     id: "oracle-data-science",
@@ -114,6 +119,28 @@ const certificateGroups: AlbumGroup[] = [
     images: [],
     previewText: "Awarded an O Grade (90%+) in the DSA Accelerator Program at Lovely Professional University.",
     date: "LPU"
+  },
+  {
+    id: "nielit-o-level",
+    title: "NIELIT O Level (Foundation IT)",
+    section: "Academic & Research",
+    category: "National Institute of Electronics & Information Technology",
+    coverImage: oLevelCert,
+    images: [
+      { src: oLevelCert, caption: "NIELIT O Level certificate validating a foundation in IT tools and programming." }
+    ],
+    date: "2023 – 2024"
+  },
+  {
+    id: "arudan-python-development",
+    title: "Python Web Development Trainee Certificate — Arudan Technologies",
+    section: "Technical & Honors",
+    category: "Python · Django · MySQL",
+    coverImage: arudanCert,
+    images: [
+      { src: arudanCert, caption: "Python web development training certificate from Arudan Technologies." }
+    ],
+    date: "2024"
   },
   {
     id: "websprint-recognition",
@@ -232,6 +259,17 @@ const certificateGroups: AlbumGroup[] = [
       { src: wsGithub, caption: "Validation of advanced version control strategies and CI/CD repository management on GitHub." }
     ],
     date: "2024"
+  },
+  {
+    id: "neocolab-java",
+    title: "NeoColab Java Certificate",
+    section: "Technical & Honors",
+    category: "Java Programming",
+    coverImage: neoColabJava,
+    images: [
+      { src: neoColabJava, caption: "NeoColab Java programming certificate." }
+    ],
+    date: "Date not listed"
   },
   {
     id: "others",
@@ -457,55 +495,81 @@ export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: C
                   </div>
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {certificateGroups.filter((group) => group.section === section).map((group, idx) => (
-                      <motion.button
+                      <motion.article
                         key={group.id}
-                        type="button"
-                        aria-label={`Open ${group.title} preview`}
                         initial={{ opacity: 0, y: 22 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.15 }}
                         transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.24) }}
-                        onClick={() => {
-                          setActiveAlbum(group);
-                          setCurrentSlide(0);
-                        }}
-                        className="group block w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-4 focus-visible:ring-offset-[#FAF9F6]"
+                        className="glass-card overflow-hidden rounded-[1.75rem] transition duration-500 hover:-translate-y-1 hover:border-teal-700/35 hover:shadow-[0_20px_55px_rgba(54,48,35,0.12)]"
                       >
-                        <div className="glass-card relative mb-5 aspect-[4/3] overflow-hidden rounded-[1.75rem] transition duration-500 group-hover:-translate-y-1 group-hover:border-teal-700/35 group-hover:shadow-[0_20px_55px_rgba(54,48,35,0.12)]">
-                          {group.coverImage ? (
-                            <Image
-                              src={group.coverImage}
-                              alt={group.title}
-                              fill
-                              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                              className="object-cover opacity-75 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
-                              onContextMenu={(e) => e.preventDefault()}
-                              onDragStart={(e) => e.preventDefault()}
-                            />
-                          ) : (
-                            <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-white via-stone-50 to-teal-50 p-6 text-center">
-                              <Award className="mb-4 h-12 w-12 text-teal-700" />
-                              <p className="text-xs font-bold uppercase tracking-[0.24em] text-teal-800">Academic Merit</p>
-                              <p className="mt-2 text-2xl font-black text-[#14161A]">O Grade · 90%+</p>
-                            </div>
-                          )}
-                          <div className="absolute inset-0 bg-gradient-to-t from-white/75 via-white/5 to-transparent" />
-                          <span className="absolute right-4 top-4 rounded-full border border-stone-300 bg-white/90 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-teal-800 backdrop-blur-md">
-                            {group.images.length > 0 ? `${group.images.length} ${group.images.length === 1 ? "image" : "images"}` : "Details"}
-                          </span>
-                          <span className="absolute bottom-5 left-5 right-5 text-xs font-semibold uppercase tracking-[0.18em] text-slate-700">{group.category}</span>
-                        </div>
-
-                        <div className="px-1">
-                          <h4 className="mb-2 text-lg font-bold leading-snug text-[#202328] transition-colors group-hover:text-teal-800 md:text-xl">{group.title}</h4>
-                          <div className="flex items-center justify-between gap-3 text-xs font-semibold text-slate-500">
-                            <span>{group.date}</span>
-                            <span className="flex shrink-0 items-center gap-1 text-teal-800 transition-transform group-hover:translate-x-1">
-                              VIEW <ChevronRight className="h-4 w-4" />
+                        <button
+                          type="button"
+                          aria-label={`Open ${group.title} preview`}
+                          onClick={() => {
+                            setActiveAlbum(group);
+                            setCurrentSlide(0);
+                          }}
+                          className="group block w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-inset"
+                        >
+                          <div className="relative aspect-[4/3] overflow-hidden rounded-t-[1.75rem]">
+                            {group.coverImage ? (
+                              <Image
+                                src={group.coverImage}
+                                alt={group.title}
+                                fill
+                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                className="object-cover opacity-75 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
+                                onContextMenu={(e) => e.preventDefault()}
+                                onDragStart={(e) => e.preventDefault()}
+                              />
+                            ) : (
+                              <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-white via-stone-50 to-teal-50 p-6 text-center">
+                                <Award className="mb-4 h-12 w-12 text-teal-700" />
+                                <p className="text-xs font-bold uppercase tracking-[0.24em] text-teal-800">Academic Merit</p>
+                                <p className="mt-2 text-2xl font-black text-[#14161A]">O Grade · 90%+</p>
+                              </div>
+                            )}
+                            <div className="absolute inset-0 bg-gradient-to-t from-white/75 via-white/5 to-transparent" />
+                            <span className="absolute right-4 top-4 rounded-full border border-stone-300 bg-white/90 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-teal-800 backdrop-blur-md">
+                              {group.images.length > 0 ? `${group.images.length} ${group.images.length === 1 ? "image" : "images"}` : "Details"}
                             </span>
+                            <span className="absolute bottom-5 left-5 right-5 text-xs font-semibold uppercase tracking-[0.18em] text-slate-700">{group.category}</span>
                           </div>
+
+                          <div className="px-5 py-5">
+                            <h4 className="mb-2 text-lg font-bold leading-snug text-[#202328] transition-colors group-hover:text-teal-800 md:text-xl">{group.title}</h4>
+                            <div className="flex items-center justify-between gap-3 text-xs font-semibold text-slate-500">
+                              <span>{group.date}</span>
+                              <span className="flex shrink-0 items-center gap-1 text-teal-800 transition-transform group-hover:translate-x-1">
+                                VIEW <ChevronRight className="h-4 w-4" />
+                              </span>
+                            </div>
+                          </div>
+                        </button>
+                        <div className="px-5 pb-5">
+                          {group.verificationUrl ? (
+                            <a
+                              href={group.verificationUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 rounded-full border border-teal-700/25 bg-white/80 px-4 py-2 text-xs font-bold text-teal-800 transition hover:border-teal-700/50 hover:bg-teal-50"
+                            >
+                              Verify Credential <ArrowUpRight className="h-4 w-4" />
+                            </a>
+                          ) : (
+                            <button
+                              type="button"
+                              disabled
+                              aria-disabled="true"
+                              title="Add the official credential verification URL in the certificate data."
+                              className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-stone-300 bg-white/60 px-4 py-2 text-xs font-bold text-slate-500"
+                            >
+                              Verify Credential ↗ · URL needed
+                            </button>
+                          )}
                         </div>
-                      </motion.button>
+                      </motion.article>
                     ))}
                   </div>
                 </section>
