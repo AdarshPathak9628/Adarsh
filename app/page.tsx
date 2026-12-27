@@ -462,6 +462,26 @@ export default function Portfolio() {
                   "Developed a medicine reminder web application using Python, Django, Django REST Framework, SQLite3, and Bootstrap 5.",
                   "Automated missed-dose tracking across morning, afternoon, and night schedules with a 30-minute dose window in a manual-input prototype.",
                   "Built eight token-authenticated REST API endpoints for medicine CRUD, schedules, dose tracking, and monthly history, connecting UUID-based models, serializers, Django ORM queries, persistent sessions, and dynamic dose-status updates."
+                ]},
+                { title: "IoMT Smart Medication Management Framework (IICTDS-2026)", image: smartMedboxImage, tech: "IoT, ESP32, AI/ML, RESEARCH", period: "Jan 2026 – May 2026", repo: null, liveUrl: null, featured: true, bullets: [
+                  "Designed a four-layer, local-first IoMT medication monitoring framework with digitally signed schedules.",
+                  "Integrated sensor-based access monitoring and emergency SOS alerts for offline-resilient care.",
+                  "Evaluated reliability with Monte Carlo simulations across 50 virtual users over 30 days and 1,000 iterations."
+                ]},
+                { title: "3D Interactive Developer Portfolio", image: null, tech: "NEXT.JS, THREE.JS, TAILWIND CSS, VERCEL", period: "Oct 2025 – Jan 2026", repo: null, liveUrl: "https://adarsh-tau.vercel.app/", featured: false, bullets: [
+                  "Built a 3D interactive portfolio with Next.js, Three.js, custom canvas visuals, and a warm-cream editorial UI.",
+                  "Implemented a one-time welcome voice intro transitioning into looping ambient flute audio with a navbar master Mute control.",
+                  "Deployed on Vercel with responsive layouts, optimized assets, and front-end content protections."
+                ]},
+                { title: "MultiShop E-Commerce Platform", image: "/multishop.png", tech: "DJANGO, MYSQL, BOOTSTRAP", period: "May 2024 – Oct 2024", repo: "MultiShop", liveUrl: null, featured: false, bullets: [
+                  "Architected a scalable online retail platform with secure JWT authentication and dynamic catalog management.",
+                  "Designed normalized relational schemas with Django ORM for reliable inventory and order processing.",
+                  "Built a responsive storefront UI using HTML5, CSS3, Bootstrap, and MySQL."
+                ]},
+                { title: "Hospital Management System", image: "/hospital.png", tech: "PYTHON, MYSQL", period: "Jan 2024 – Mar 2024", repo: "Hospital-Management", liveUrl: null, featured: false, bullets: [
+                  "Developed a healthcare management application for patient intake, appointment scheduling, and billing automation.",
+                  "Implemented Role-Based Access Control (RBAC) to protect sensitive medical records and admin workflows.",
+                  "Structured relational MySQL tables and clean backend logic for fast record retrieval."
                 ]}
               ].map((proj, index) => (
                 <motion.div
