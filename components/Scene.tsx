@@ -114,7 +114,7 @@ const ProfileCard = () => {
             </div>
           </div>
           <p className="text-white mt-5 sm:mt-6 font-black text-xl sm:text-2xl tracking-wide group-hover:text-cyan-200 transition-colors">Adarsh Pathak</p>
-          <p className="text-cyan-500 text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase mt-2">DevOps Engineer</p>
+          <p className="max-w-[280px] text-center text-cyan-500 text-[10px] sm:text-xs font-bold tracking-[0.15em] uppercase mt-2">IoT &amp; AI Researcher | Full-Stack Developer</p>
         </div>
       </Html>
     </group>

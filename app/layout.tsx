@@ -11,22 +11,22 @@ import AntiTheft from "@/components/AntiTheft"
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 
 export const metadata: Metadata = {
-  title: "Adarsh Pathak - Python Web Developer Portfolio",
+  title: "Adarsh Pathak - IoT & AI Researcher | Full-Stack Developer",
   description:
-    "Aspiring Python Web Developer with expertise in Django, HTML, CSS, JavaScript, and MySQL. Showcasing projects and skills in modern web development.",
-  keywords: "Python Developer, Django, Web Development, MySQL, JavaScript, HTML, CSS, Portfolio",
+    "IoT and AI researcher and full-stack developer building intelligent hardware-software systems and scalable web applications.",
+  keywords: "IoT, AI Researcher, Full-Stack Developer, Django, Next.js, Three.js, Portfolio",
   authors: [{ name: "Adarsh Pathak" }],
   creator: "Adarsh Pathak",
   openGraph: {
-    title: "Adarsh Pathak - Python Web Developer Portfolio",
-    description: "Aspiring Python Web Developer with expertise in Django and modern web technologies",
+    title: "Adarsh Pathak - IoT & AI Researcher | Full-Stack Developer",
+    description: "IoT and AI researcher and full-stack developer building intelligent hardware-software systems and scalable web applications.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Adarsh Pathak - Python Web Developer Portfolio",
-    description: "Aspiring Python Web Developer with expertise in Django and modern web technologies",
+    title: "Adarsh Pathak - IoT & AI Researcher | Full-Stack Developer",
+    description: "IoT and AI researcher and full-stack developer building intelligent hardware-software systems and scalable web applications.",
   },
   generator: "v0.app",
 }

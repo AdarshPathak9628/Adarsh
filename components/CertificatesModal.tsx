@@ -23,7 +23,6 @@ import wsGithub from "../src/assets/images/WsCube_Github.jpg";
 import yashoda1 from "../src/assets/images/Yashoda AI.jpeg";
 import yashoda2 from "../src/assets/images/Yashoda AI Squort.jpg";
 import cyberJandK from "../src/assets/images/cyber security quiz J & K Gov.jpg";
-import bodhScript from "../src/assets/images/BodhScript.png";
 
 // New Certification Imports
 import cccCert from "../src/assets/images/CCC.jpg";
@@ -191,9 +190,8 @@ const certificateGroups: AlbumGroup[] = [
     category: "Specialized Honors",
     description: "Key technical recognitions from Yashoda AI and Bodh Script technical clubs.",
     whyDevOps: "Demonstrates technical versatility, community leadership, and a commitment to the evolving technical ecosystem at LPU.",
-    coverImage: bodhScript,
+    coverImage: yashoda1,
     images: [
-      { src: bodhScript, caption: "Recognition for algorithmic excellence and problem-solving efficiency in competitive coding." },
       { src: yashoda1, caption: "National-level certification in AI literacy and ethical artificial intelligence deployment." },
       { src: yashoda2, caption: "Official participation and contribution to the National Commission for Women AI initiative." }
     ],
@@ -375,6 +373,25 @@ export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: C
                   Advanced Certifications & Technical Recognitions
                 </p>
               </div>
+
+              <section aria-label="Featured credentials" className="mb-14">
+                <h3 className="text-2xl md:text-3xl font-bold text-zinc-900 dark:text-white mb-6 text-center">
+                  Featured Credentials
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
+                  {[
+                    "Oracle Cloud Infrastructure 2025 Certified Data Science Professional",
+                    "Oracle Cloud Database Services 2025 Certified Professional",
+                    "Oracle Agentic AI Certified Foundations Associate",
+                    "Certificate of Merit ('O' Grade, 90%+) — DSA Accelerator Program, LPU",
+                  ].map((credential) => (
+                    <div key={credential} className="flex items-start gap-3 p-5 rounded-2xl border border-cyan-500/20 bg-black/5 dark:bg-white/5 text-zinc-800 dark:text-gray-200 font-semibold leading-relaxed">
+                      <CheckCircle2 className="w-5 h-5 shrink-0 text-cyan-600 dark:text-cyan-400" />
+                      {credential}
+                    </div>
+                  ))}
+                </div>
+              </section>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 pb-32">
                 {certificateGroups.map((group, idx) => (

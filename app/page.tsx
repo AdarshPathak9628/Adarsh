@@ -54,11 +54,11 @@ export default function Portfolio() {
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // https://www.desmos.com/calculator/brs54l4xou
-      direction: 'vertical',
-      gestureDirection: 'vertical',
-      smooth: true,
-      mouseMultiplier: 1,
-      smoothTouch: false,
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      syncTouch: false,
       touchMultiplier: 2,
       infinite: false,
     });
@@ -119,7 +119,7 @@ export default function Portfolio() {
               Adarsh Pathak
             </h1>
             <p className="mt-6 md:mt-8 text-xl sm:text-2xl md:text-3xl font-medium text-cyan-600 dark:text-cyan-200 drop-shadow-lg tracking-wide uppercase letter-spacing-2">
-              DevOps Engineer
+              IoT &amp; AI Researcher | Full-Stack Developer
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-4 md:gap-6 pointer-events-auto">
               <button 
@@ -159,7 +159,7 @@ export default function Portfolio() {
                   As a former Kabaddi team captain and Gold Medalist, I developed resilience and strategic leadership. Later, while completing my B.Sc with B.Ed, I taught Mathematics, refining my ability to deconstruct complex technical challenges into manageable solutions.
                 </p>
                 <p>
-                  Currently pursuing my MCA at Lovely Professional University, my ultimate goal is clear: <span className="text-cyan-600 dark:text-cyan-400 font-bold">To excel as a DevOps Engineer</span>, architecting scalable cloud infrastructure and robust deployment pipelines.
+                  Currently pursuing my general MCA at Lovely Professional University, my goal is to excel as an <span className="text-cyan-600 dark:text-cyan-400 font-bold">IoT &amp; AI Engineer and Full-Stack Developer</span>—building intelligent hardware-software systems, scalable web applications, and cloud-ready solutions.
                 </p>
               </div>
             </div>
@@ -189,9 +189,10 @@ export default function Portfolio() {
                 <a href="https://www.lpu.in/" target="_blank" rel="noopener noreferrer" className="text-xl md:text-2xl text-cyan-600 dark:text-cyan-300 font-medium hover:underline inline-flex items-center gap-1 transition-all duration-300">
                   Lovely Professional University <ArrowRight className="w-4 h-4" />
                 </a>
-                <p className="mt-2 text-sm text-foreground/60 font-medium">2025 - Present</p>
-                <div className="mt-4 flex items-center gap-2 text-muted-foreground">
-                  <CheckCircle2 className="w-5 h-5 text-cyan-500 dark:text-cyan-400" /> Pursuing advanced computing & scalable systems
+                <p className="mt-2 text-sm text-foreground/60 font-medium">2025 – 2027 (Expected)</p>
+                <div className="mt-4 flex items-start gap-2 text-muted-foreground">
+                  <CheckCircle2 className="w-5 h-5 shrink-0 text-cyan-500 dark:text-cyan-400" />
+                  <span>Pursuing a general Master of Computer Applications (MCA) with focus on IoT, AI/ML, full-stack development, and database systems.</span>
                 </div>
               </div>
               <div className="bg-card/30 p-6 md:p-8 rounded-[2rem] border border-border hover:border-cyan-400/60 hover:shadow-[0_0_40px_rgba(6,182,212,0.3)] hover:-translate-y-1 transition-all duration-500 pointer-events-auto group relative overflow-hidden">
@@ -310,8 +311,21 @@ export default function Portfolio() {
             <div className="space-y-6 md:space-y-8 relative">
               <div className="bg-card/40 p-6 md:p-8 rounded-[2rem] border border-border hover:border-blue-500/60 hover:shadow-[0_0_40px_rgba(59,130,246,0.3)] hover:-translate-y-1 transition-all duration-500 pointer-events-auto group">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                  <h3 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">Web Coordinator</h3>
+                  <span className="text-sm text-foreground/60 font-medium whitespace-nowrap">Oct 2025 – Present</span>
+                </div>
+                <p className="text-lg md:text-xl text-cyan-600 dark:text-cyan-300 font-medium">IEEE Student Branch (School of Computer Applications, LPU)</p>
+                <p className="mt-1 text-sm text-foreground/60 font-medium">Phagwara, Punjab</p>
+                <ul className="text-muted-foreground mt-4 font-medium space-y-2 text-sm md:text-base list-disc list-inside leading-relaxed">
+                  <li>Serving as Web Coordinator for the IEEE Student Branch, managing web presence, technical workflows, and event updates.</li>
+                  <li>Coordinated and supported flagship technical events including WEBSPRINT 2026 and the National Research Conclave-2026.</li>
+                  <li>Collaborated with executive branch members to streamline digital outreach, registrations, and participant communication.</li>
+                </ul>
+              </div>
+              <div className="bg-card/40 p-6 md:p-8 rounded-[2rem] border border-border hover:border-blue-500/60 hover:shadow-[0_0_40px_rgba(59,130,246,0.3)] hover:-translate-y-1 transition-all duration-500 pointer-events-auto group">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
                    <h3 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">Django Backend Developer (Intern)</h3>
-                  <span className="text-sm text-foreground/60 font-medium whitespace-nowrap">Aug 2024 – Oct 2024</span>
+                  <span className="text-sm text-foreground/60 font-medium whitespace-nowrap">Aug 2024 – Sep 2024</span>
                 </div>
                 <p className="text-lg md:text-xl text-cyan-600 dark:text-cyan-300 font-medium">TECHQRT — Lucknow</p>
                 <ul className="text-muted-foreground mt-4 font-medium space-y-2 text-sm md:text-base list-disc list-inside leading-relaxed">
@@ -357,12 +371,13 @@ export default function Portfolio() {
             <h2 className="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-700 dark:from-cyan-300 dark:to-blue-500 mb-8 drop-shadow-md text-center uppercase tracking-tight">Core Technical Stack</h2>
             <div className="space-y-6">
               {[
-                { category: "Languages", items: "Python, C, C++, JavaScript, Java" },
-                { category: "Backend", items: "Django, Django REST Framework, REST APIs, API Integration" },
-                { category: "Frontend", items: "HTML5, CSS3, Bootstrap, Tailwind CSS" },
-                { category: "Databases", items: "MySQL, MariaDB, SQLite3, Relational DB Design" },
-                { category: "Libraries & Tools", items: "NumPy, Pandas, Matplotlib, Git, GitHub" },
-                { category: "Core Concepts", items: "OOPs, MVC Architecture, Auth & Authorization, DSA" },
+                { category: "Languages", items: "Python, C, C++, JavaScript, TypeScript, Java" },
+                { category: "Backend", items: "Django, Django REST Framework, FastAPI, REST APIs, API Integration" },
+                { category: "Frontend", items: "Next.js, Three.js, HTML5, CSS3, Bootstrap, Tailwind CSS" },
+                { category: "IoT & AI/ML", items: "ESP32, Raspberry Pi, IoT Sensors (DHT11/DHT22/LDR), AI/ML, Agentic AI" },
+                { category: "Databases & Cloud", items: "MySQL, MariaDB, PostgreSQL, SQLite3, Oracle Cloud, Supabase, Docker" },
+                { category: "Libraries & Tools", items: "NumPy, Pandas, Matplotlib, Git, GitHub, Cisco Packet Tracer" },
+                { category: "Core Concepts", items: "OOPs, MVC Architecture, Auth & Authorization, DBMS, DSA" },
               ].map(group => (
                 <div key={group.category}>
                   <h3 className="text-cyan-600 dark:text-cyan-400 text-xs font-bold tracking-widest uppercase mb-2">{group.category}</h3>
@@ -404,23 +419,35 @@ export default function Portfolio() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
               {[
-                { title: "MultiShop E-Commerce Platform", image: "/multishop.png", tech: "Django, MySQL, Bootstrap", period: "Mar 2024 – Jun 2024", repo: "MultiShop", bullets: [
+                { title: "IoMT Smart Medication Management Framework (IICTDS-2026)", image: "/hospital.png", tech: "IoT, ESP32, AI/ML, RESEARCH", period: "Jan 2026 – May 2026", repo: null, liveUrl: null, bullets: [
+                  "Designed a four-layer IoMT framework for home-based medication management featuring local-first execution and digitally signed schedules.",
+                  "Integrated sensor-based access monitoring, emergency SOS alerts, and Monte Carlo simulation across 50 virtual users (30 days, 1,000 iterations)."
+                ]},
+                { title: "3D Interactive Developer Portfolio", image: null, tech: "NEXT.JS, THREE.JS, TAILWIND CSS, VERCEL", period: "Oct 2025 – Jan 2026", repo: null, liveUrl: "https://adarsh-tau.vercel.app/", bullets: [
+                  "Built and deployed a 3D interactive personal portfolio featuring custom canvas visuals, responsive dark UI, and front-end content protections.",
+                  "Deployed on Vercel with optimized performance and clean component architecture."
+                ]},
+                { title: "MultiShop E-Commerce Platform", image: "/multishop.png", tech: "DJANGO, MYSQL, BOOTSTRAP", period: "May 2024 – Oct 2024", repo: "MultiShop", liveUrl: null, bullets: [
                   "Architected a scalable online retail ecosystem with secure JWT authentication and dynamic product catalog management.",
                   "Designed normalized relational schemas utilizing Django ORM for efficient data retrieval and transaction integrity."
                 ]},
-                { title: "Hospital Management System", image: "/hospital.png", tech: "Python, MySQL", period: "Jan 2024 – Feb 2024", repo: "Hospital-Management", bullets: [
+                { title: "Hospital Management System", image: "/hospital.png", tech: "PYTHON, MYSQL", period: "Jan 2024 – Mar 2024", repo: "Hospital-Management", liveUrl: null, bullets: [
                   "Developed a mission-critical healthcare solution for patient intake, scheduling, and billing automation.",
                   "Implemented Role-Based Access Control (RBAC) to secure sensitive medical records and restrict administrative functions."
                 ]}
               ].map(proj => (
                 <div key={proj.title} className="bg-card/50 rounded-[2.5rem] border border-border hover:border-purple-500/60 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(128,0,128,0.25)] transition-all duration-500 pointer-events-auto flex flex-col group shadow-xl overflow-hidden">
-                  <div className="relative h-48 md:h-64 w-full">
-                    <Image 
-                      src={proj.image} 
-                      alt={proj.title}
-                      fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-700"
-                    />
+                  <div className="relative h-48 md:h-64 w-full overflow-hidden">
+                    {proj.image ? (
+                      <Image
+                        src={proj.image}
+                        alt={proj.title}
+                        fill
+                        className="object-cover group-hover:scale-110 transition-transform duration-700"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/40 via-blue-600/30 to-purple-700/50" aria-hidden="true" />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                     <div className="absolute bottom-6 left-6 right-6">
                       <span className="px-3 py-1 bg-purple-500 text-white rounded-full text-[10px] font-black uppercase tracking-widest">
@@ -437,16 +464,49 @@ export default function Portfolio() {
                       {proj.bullets.map((b, i) => <li key={i}>{b}</li>)}
                     </ul>
                     
-                    <a 
-                      href={`https://github.com/AdarshPathak9628/${proj.repo}`} target="_blank" rel="noopener noreferrer"
-                      className="w-full py-4 bg-card hover:bg-purple-500/20 border border-border hover:border-purple-500/50 rounded-2xl transition-all font-bold text-sm flex items-center justify-center gap-2 text-foreground group-hover:shadow-[0_0_30px_rgba(128,0,128,0.3)] mt-auto"
-                    >
-                      <Github className="w-5 h-5" /> Source Code
-                    </a>
+                    {proj.repo && (
+                      <a
+                        href={`https://github.com/AdarshPathak9628/${proj.repo}`} target="_blank" rel="noopener noreferrer"
+                        className="w-full py-4 bg-card hover:bg-purple-500/20 border border-border hover:border-purple-500/50 rounded-2xl transition-all font-bold text-sm flex items-center justify-center gap-2 text-foreground group-hover:shadow-[0_0_30px_rgba(128,0,128,0.3)] mt-auto"
+                      >
+                        <Github className="w-5 h-5" /> Source Code
+                      </a>
+                    )}
+                    {proj.liveUrl && (
+                      <a
+                        href={proj.liveUrl} target="_blank" rel="noopener noreferrer"
+                        className="w-full py-4 bg-card hover:bg-purple-500/20 border border-border hover:border-purple-500/50 rounded-2xl transition-all font-bold text-sm flex items-center justify-center gap-2 text-foreground group-hover:shadow-[0_0_30px_rgba(128,0,128,0.3)] mt-auto"
+                      >
+                        <ArrowRight className="w-5 h-5" /> Live Link
+                      </a>
+                    )}
                   </div>
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Research and publication */}
+        <section className="w-full flex items-center justify-center pointer-events-none px-4 py-16">
+          <div className="p-8 md:p-12 bg-card/50 backdrop-blur-2xl rounded-[3rem] border border-cyan-400/30 shadow-[0_8px_32px_0_rgba(0,255,255,0.1)] w-full max-w-5xl mx-4 pointer-events-auto">
+            <h2 className="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 mb-8 uppercase tracking-tighter">
+              Research &amp; Publications
+            </h2>
+            <article className="bg-card/40 p-6 md:p-8 rounded-[2rem] border border-border">
+              <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug">
+                A Healthcare-Professional-Controlled IoMT Framework for Smart Medication Management with Local-First Execution and Emergency Alerting
+              </h3>
+              <p className="mt-4 text-cyan-600 dark:text-cyan-300 font-semibold">
+                2nd International Conference on Computational Techniques in Data Science (IICTDS-2026), STME, SVKM&apos;s NMIMS Chandigarh
+              </p>
+              <p className="mt-2 text-sm md:text-base text-muted-foreground">
+                Track: IICTDS.006 – Application of AI in Medical Healthcare | Paper ID: 38 | Dec 2026
+              </p>
+              <p className="mt-4 text-sm md:text-base leading-relaxed text-foreground/75">
+                Four-layer IoMT architecture enabling offline-resilient medication tracking, emergency SOS alerts, and healthcare-professional-controlled scheduling.
+              </p>
+            </article>
           </div>
         </section>
 
@@ -463,7 +523,7 @@ export default function Portfolio() {
               Let's Build The Future
             </h2>
             <p className="text-xl md:text-2xl text-muted-foreground mb-16 max-w-2xl mx-auto relative z-10 font-medium">
-              Ready to collaborate on cutting-edge DevOps, cloud infrastructure, and full-stack solutions. Reach out today.
+              Ready to collaborate on innovative IoT, AI, and full-stack web solutions. Reach out today.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
