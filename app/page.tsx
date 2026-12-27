@@ -173,14 +173,13 @@ export default function Portfolio() {
               </div>
             </div>
             <div className="w-full lg:w-1/2 rounded-3xl border border-stone-300/80 bg-white/85 p-4 shadow-[0_20px_55px_rgba(54,48,35,0.12)]">
-              <div className="relative block h-[360px] w-full overflow-hidden rounded-3xl bg-gradient-to-br from-white to-teal-50/70 sm:h-[400px] md:h-[460px] group">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(45,157,153,0.13),transparent_58%)]" />
+              <div className="relative w-full aspect-[3/4] overflow-hidden rounded-2xl">
                 <Image
                   src={avatarSrc}
                   alt="3D avatar of Adarsh Pathak"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="block overflow-hidden rounded-3xl object-contain object-center transition-transform duration-700 group-hover:scale-[1.03] select-none"
+                  className="object-cover object-top w-full h-full rounded-2xl block select-none"
                   onError={() => setAvatarSrc("/placeholder-user.jpg")}
                   onContextMenu={(e) => e.preventDefault()}
                   onDragStart={(e) => e.preventDefault()}
