@@ -172,22 +172,22 @@ export default function Portfolio() {
                 </p>
               </div>
             </div>
-            <div className="w-full lg:w-1/2 flex flex-col items-center gap-5">
-              <div className="relative h-[400px] md:h-[500px] w-full overflow-hidden rounded-3xl border border-stone-300/80 bg-gradient-to-br from-white to-teal-50/70 shadow-[0_20px_55px_rgba(54,48,35,0.12)] group">
+            <div className="w-full lg:w-1/2 rounded-3xl border border-stone-300/80 bg-white/85 p-4 shadow-[0_20px_55px_rgba(54,48,35,0.12)]">
+              <div className="relative block h-[360px] w-full overflow-hidden rounded-3xl bg-gradient-to-br from-white to-teal-50/70 sm:h-[400px] md:h-[460px] group">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(45,157,153,0.13),transparent_58%)]" />
                 <Image
                   src={avatarSrc}
                   alt="3D avatar of Adarsh Pathak"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-contain object-center p-6 md:p-10 transition-transform duration-700 group-hover:scale-[1.03] select-none"
+                  className="block overflow-hidden rounded-3xl object-contain object-center transition-transform duration-700 group-hover:scale-[1.03] select-none"
                   onError={() => setAvatarSrc("/placeholder-user.jpg")}
                   onContextMenu={(e) => e.preventDefault()}
                   onDragStart={(e) => e.preventDefault()}
                 />
               </div>
-              <p className="text-center text-base font-semibold italic tracking-wide text-slate-700 sm:text-lg">
-                I finish what I start.
+              <p className="mt-3 mb-1 text-center text-base font-medium italic tracking-wide text-slate-700 sm:text-lg">
+                I finish what I start, until I&apos;m done.
               </p>
             </div>
           </div>
