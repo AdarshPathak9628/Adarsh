@@ -459,14 +459,9 @@ export default function Portfolio() {
                   "Created validated REST APIs for profile and location management to protect data integrity."
                 ]},
                 { title: "SmartMed Box", image: smartMedboxImage, tech: "PYTHON, DJANGO, DJANGO REST FRAMEWORK, SQLITE3, BOOTSTRAP 5", period: "Feb 2026 – May 2026", repo: "MedBox", liveUrl: null, featured: true, bullets: [
-                  "Developed a medicine reminder web application using Python, Django, Django REST Framework, SQLite3, and Bootstrap 5.",
-                  "Automated missed-dose tracking across morning, afternoon, and night schedules with a 30-minute dose window in a manual-input prototype.",
-                  "Built eight token-authenticated REST API endpoints for medicine CRUD, schedules, dose tracking, and monthly history, connecting UUID-based models, serializers, Django ORM queries, persistent sessions, and dynamic dose-status updates."
-                ]},
-                { title: "IoMT Smart Medication Management Framework (IICTDS-2026)", image: smartMedboxImage, tech: "IoT, ESP32, AI/ML, RESEARCH", period: "Jan 2026 – May 2026", repo: null, liveUrl: null, featured: true, bullets: [
-                  "Designed a four-layer, local-first IoMT medication monitoring framework with digitally signed schedules.",
-                  "Integrated sensor-based access monitoring and emergency SOS alerts for offline-resilient care.",
-                  "Evaluated reliability with Monte Carlo simulations across 50 virtual users over 30 days and 1,000 iterations."
+                  "Developed a medicine reminder prototype with Python, Django, Django REST Framework, SQLite3, and Bootstrap 5, automating morning, afternoon, and night schedules with a 30-minute missed-dose window.",
+                  "Implemented eight token-authenticated REST API endpoints for medicine CRUD, daily schedules, dose tracking, and monthly history using UUID models, serializers, Django ORM, persistent sessions, and dynamic dose-status updates.",
+                  "Extended the work into the IICTDS-2026 four-layer local-first IoMT framework with digitally signed schedules, sensor-based access monitoring, emergency SOS alerts, and Monte Carlo evaluation of 50 virtual users over 30 days and 1,000 iterations."
                 ]},
                 { title: "3D Interactive Developer Portfolio", image: null, tech: "NEXT.JS, THREE.JS, TAILWIND CSS, VERCEL", period: "Oct 2025 – Jan 2026", repo: null, liveUrl: "https://adarsh-tau.vercel.app/", featured: false, bullets: [
                   "Built a 3D interactive portfolio with Next.js, Three.js, custom canvas visuals, and a warm-cream editorial UI.",
