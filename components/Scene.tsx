@@ -51,7 +51,7 @@ const WireframeSphere = ({ position, radius = 4, color = "#82bdb8" }: { position
   return (
     <mesh ref={ref} position={position}>
       <icosahedronGeometry args={[radius, 2]} />
-      <meshBasicMaterial color={color} wireframe transparent opacity={0.16} blending={THREE.AdditiveBlending} depthWrite={false} />
+      <meshBasicMaterial color={color} wireframe transparent opacity={0.19} blending={THREE.AdditiveBlending} depthWrite={false} />
     </mesh>
   );
 };
@@ -70,7 +70,7 @@ const OrbitRing = ({ position, radius = 5, color = "#c5a15b", speed = 0.15 }: { 
   return (
     <mesh ref={ref} position={position}>
       <torusGeometry args={[radius, 0.03, 16, 100]} />
-      <meshBasicMaterial color={color} transparent opacity={0.2} blending={THREE.AdditiveBlending} depthWrite={false} />
+      <meshBasicMaterial color={color} transparent opacity={0.22} blending={THREE.AdditiveBlending} depthWrite={false} />
     </mesh>
   );
 };
@@ -132,8 +132,41 @@ const ProfileCard = () => {
 
 /* ─── Main Scene ─── */
 const SceneContent = () => {
+  const ref = useRef<THREE.Group>(null);
+  const scrollProgress = useRef(0);
+
+  useEffect(() => {
+    const updateScrollProgress = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      scrollProgress.current = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+    };
+
+    updateScrollProgress();
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollProgress);
+  }, []);
+
+  useFrame(({ clock, pointer }, delta) => {
+    if (!ref.current) return;
+
+    const scrollOffset = scrollProgress.current - 0.5;
+    ref.current.rotation.y = THREE.MathUtils.damp(
+      ref.current.rotation.y,
+      clock.elapsedTime * 0.006 + pointer.x * 0.03 + scrollOffset * 0.04,
+      1.8,
+      delta,
+    );
+    ref.current.rotation.x = THREE.MathUtils.damp(
+      ref.current.rotation.x,
+      Math.sin(clock.elapsedTime * 0.16) * 0.012 - pointer.y * 0.022,
+      1.8,
+      delta,
+    );
+    ref.current.position.y = Math.sin(clock.elapsedTime * 0.3) * 0.08 + scrollOffset * 0.12;
+  });
+
   return (
-    <group>
+    <group ref={ref}>
       {/* Base Ground */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2, 0]} receiveShadow>
         <planeGeometry args={[120, 120]} />

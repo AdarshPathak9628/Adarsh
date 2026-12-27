@@ -331,17 +331,17 @@ export default function Portfolio() {
               >
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
                   <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">Web Coordinator</h3>
+                    <h3 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">Web Coordinator — Executive Student Branch Member</h3>
                     <span className="rounded-full border border-teal-700/25 bg-teal-50 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-teal-800">Featured</span>
                   </div>
-                  <span className="text-sm text-foreground/60 font-medium whitespace-nowrap">Oct 2025 – Present</span>
+                  <span className="text-sm text-foreground/60 font-medium whitespace-nowrap">Jul 2025 – Present</span>
                 </div>
-                <p className="text-lg md:text-xl text-teal-800 font-medium">IEEE Student Branch (School of Computer Applications, LPU)</p>
-                <p className="mt-1 text-sm text-foreground/60 font-medium">Phagwara, Punjab</p>
+                <p className="text-lg md:text-xl text-teal-800 font-medium">IEEE Student Branch, Lovely Professional University</p>
+                <p className="mt-1 text-sm text-foreground/60 font-medium">School of Computer Applications (SCA) | IEEE Delhi Section, Northern India</p>
                 <ul className="text-muted-foreground mt-4 font-medium space-y-2 text-sm md:text-base list-disc list-inside leading-relaxed">
-                  <li>Serving as Web Coordinator for the IEEE Student Branch, managing web presence, technical workflows, and event updates.</li>
-                  <li>Coordinated and supported flagship technical events including WEBSPRINT 2026 and the National Research Conclave-2026.</li>
-                  <li>Collaborated with executive branch members to streamline digital outreach, registrations, and participant communication.</li>
+                  <li>Design event posters to promote IEEE student branch activities and share event information.</li>
+                  <li>Create and manage Google Forms for event registrations and participant information collection.</li>
+                  <li>Maintain the student branch website, updating event details and announcements with the organizing team.</li>
                 </ul>
               </motion.div>
               <motion.div
@@ -352,15 +352,15 @@ export default function Portfolio() {
                 className="glass-card p-6 md:p-8 rounded-[2rem] hover:border-teal-700/35 hover:-translate-y-1 transition-all duration-500 pointer-events-auto group"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
-                   <h3 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">Django Backend Developer (Intern)</h3>
-                  <span className="text-sm text-foreground/60 font-medium whitespace-nowrap">Aug 2024 – Sep 2024</span>
+                   <h3 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">Django Backend Developer</h3>
+                  <span className="text-sm text-foreground/60 font-medium whitespace-nowrap">Aug 2024 – Oct 2024</span>
                 </div>
                 <p className="text-lg md:text-xl text-teal-800 font-medium">TECHQRT — Lucknow</p>
                 <ul className="text-muted-foreground mt-4 font-medium space-y-2 text-sm md:text-base list-disc list-inside leading-relaxed">
                   <li>Engineered backend components using Django and Django REST Framework to support authentication, product management, and order processing.</li>
-                  <li>Structured relational schemas through Django ORM, ensuring reliable data relationships and efficient retrieval.</li>
-                  <li>Implemented RESTful endpoints enabling secure CRUD operations across user accounts, product inventory, and transaction records.</li>
-                  <li>Collaborated with development teams to debug issues, enhance application features, and improve system performance.</li>
+                  <li>Designed relational models with Django ORM, supporting consistent data relationships and efficient retrieval.</li>
+                  <li>Built REST API endpoints for authenticated CRUD operations across user accounts, product inventory, and transaction records.</li>
+                  <li>Collaborated with developers on debugging, defect resolution, and backend performance improvements.</li>
                 </ul>
               </motion.div>
               <motion.div
@@ -388,14 +388,14 @@ export default function Portfolio() {
                       <Eye className="w-5 h-5" />
                     </button>
                   </div>
-                  <span className="text-sm text-foreground/60 font-medium whitespace-nowrap">Mar 2024 – Jun 2024</span>
+                  <span className="text-sm text-foreground/60 font-medium whitespace-nowrap">Apr 2024 – Jul 2024</span>
                 </div>
                 <p className="text-lg md:text-xl text-teal-800 font-medium">Arudan Technologies Pvt. Ltd. — Prayagraj</p>
                 <ul className="text-muted-foreground mt-4 font-medium space-y-2 text-sm md:text-base list-disc list-inside leading-relaxed">
-                  <li>Acquired hands-on exposure to Python, Django, MySQL, HTML, CSS, and Bootstrap within a full-stack training program.</li>
-                  <li>Assembled database-driven web modules utilizing Django ORM and relational database principles.</li>
-                  <li>Refined database queries and backend logic to enhance application responsiveness.</li>
-                  <li>Integrated authentication workflows, session handling, and form validation for secure user interaction.</li>
+                  <li>Assembled database-driven web modules with Django, MySQL, and Bootstrap during full-stack training.</li>
+                  <li>Mapped application data to relational models through Django ORM.</li>
+                  <li>Optimized database queries and backend logic to improve application responsiveness.</li>
+                  <li>Configured authentication, session management, and form validation for user workflows.</li>
                 </ul>
               </motion.div>
             </div>
@@ -453,30 +453,15 @@ export default function Portfolio() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
               {[
-                { title: "GrowNear", image: null, tech: "NEXT.JS", period: null, repo: null, liveUrl: null, featured: false, bullets: [
-                  "Built a local feed and listing grid for browsing nearby community listings.",
-                  "Added direct messaging and a mobile bottom-navigation layout for smooth navigation.",
-                  "Evaluated cloud deployment architectures across Render, Railway, AWS, GCP, and Azure."
+                { title: "GrowNear — Secure Hyperlocal Marketplace", image: null, tech: "REACT.JS, TYPESCRIPT, POSTGRESQL", period: "Jun 2026 – Present", repo: "grownear", liveUrl: null, featured: false, bullets: [
+                  "Established a hyperlocal marketplace using React.js, TypeScript, and PostgreSQL.",
+                  "Implemented JWT authentication, refresh-token rotation, rate limiting, account lockout, OTP verification, password recovery, session and cookie handling, and logout workflows.",
+                  "Created validated REST APIs for profile and location management to protect data integrity."
                 ]},
-                { title: "IoMT Smart Medication Management Framework (IICTDS-2026)", image: smartMedboxImage, tech: "IoT, ESP32, AI/ML, RESEARCH", period: "Jan 2026 – May 2026", repo: null, liveUrl: null, featured: true, bullets: [
-                  "Designed a four-layer, local-first IoMT medication monitoring framework with digitally signed schedules.",
-                  "Integrated sensor-based access monitoring and emergency SOS alerts for offline-resilient care.",
-                  "Evaluated reliability with Monte Carlo simulations across 50 virtual users over 30 days and 1,000 iterations."
-                ]},
-                { title: "3D Interactive Developer Portfolio", image: null, tech: "NEXT.JS, THREE.JS, TAILWIND CSS, VERCEL", period: "Oct 2025 – Jan 2026", repo: null, liveUrl: "https://adarsh-tau.vercel.app/", featured: false, bullets: [
-                  "Built a 3D interactive portfolio with Next.js, Three.js, custom canvas visuals, and a warm-cream editorial UI.",
-                  "Implemented a one-time welcome voice intro transitioning into looping ambient flute audio with a navbar master Mute control.",
-                  "Deployed on Vercel with responsive layouts, optimized assets, and front-end content protections."
-                ]},
-                { title: "MultiShop E-Commerce Platform", image: "/multishop.png", tech: "DJANGO, MYSQL, BOOTSTRAP", period: "May 2024 – Oct 2024", repo: "MultiShop", liveUrl: null, featured: false, bullets: [
-                  "Architected a scalable online retail platform with secure JWT authentication and dynamic catalog management.",
-                  "Designed normalized relational schemas with Django ORM for reliable inventory and order processing.",
-                  "Built a responsive storefront UI using HTML5, CSS3, Bootstrap, and MySQL."
-                ]},
-                { title: "Hospital Management System", image: "/hospital.png", tech: "PYTHON, MYSQL", period: "Jan 2024 – Mar 2024", repo: "Hospital-Management", liveUrl: null, featured: false, bullets: [
-                  "Developed a healthcare management application for patient intake, appointment scheduling, and billing automation.",
-                  "Implemented Role-Based Access Control (RBAC) to protect sensitive medical records and admin workflows.",
-                  "Structured relational MySQL tables and clean backend logic for fast record retrieval."
+                { title: "SmartMed Box", image: smartMedboxImage, tech: "PYTHON, DJANGO, DJANGO REST FRAMEWORK, SQLITE3, BOOTSTRAP 5", period: "Feb 2026 – May 2026", repo: "MedBox", liveUrl: null, featured: true, bullets: [
+                  "Developed a medicine reminder web application using Python, Django, Django REST Framework, SQLite3, and Bootstrap 5.",
+                  "Automated missed-dose tracking across morning, afternoon, and night schedules with a 30-minute dose window in a manual-input prototype.",
+                  "Built eight token-authenticated REST API endpoints for medicine CRUD, schedules, dose tracking, and monthly history, connecting UUID-based models, serializers, Django ORM queries, persistent sessions, and dynamic dose-status updates."
                 ]}
               ].map((proj, index) => (
                 <motion.div
