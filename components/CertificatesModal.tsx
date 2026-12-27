@@ -296,7 +296,7 @@ export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: C
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4 }}
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#050811]/95 backdrop-blur-3xl overflow-hidden"
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#FAF9F6]/95 backdrop-blur-3xl overflow-hidden"
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
@@ -304,7 +304,7 @@ export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: C
           <button
             aria-label={activeAlbum ? "Close credential preview" : "Close credentials"}
             onClick={activeAlbum ? () => setActiveAlbum(null) : onClose}
-            className="fixed top-4 right-4 sm:top-8 sm:right-8 p-3 sm:p-4 bg-white/10 hover:bg-white/20 rounded-full backdrop-blur-xl transition-all text-white border border-white/10 z-[10001] group"
+            className="fixed top-4 right-4 sm:top-8 sm:right-8 p-3 sm:p-4 bg-white/90 hover:bg-teal-50 rounded-full backdrop-blur-xl transition-all text-[#14161A] border border-stone-300 z-[10001] group shadow-sm"
           >
             <X className="w-6 h-6 sm:w-8 sm:h-8 group-hover:rotate-90 transition-transform duration-300" />
           </button>
@@ -318,7 +318,7 @@ export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: C
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="credential-preview-title"
-                className="fixed inset-0 z-[10000] bg-[#050811]/98 flex flex-col items-center"
+                className="fixed inset-0 z-[10000] bg-[#FAF9F6]/98 flex flex-col items-center"
                 onClick={(e) => {
                   if (e.target === e.currentTarget) setActiveAlbum(null);
                 }}
@@ -328,11 +328,11 @@ export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: C
                   onClick={(e) => e.stopPropagation()}
                 >
                   <div className="flex flex-wrap items-center justify-center gap-3 mb-2">
-                    <p className="text-cyan-300 font-bold uppercase tracking-[0.3em] text-[10px]">{activeAlbum.category}</p>
-                    <span className="w-1 h-1 bg-white/30 rounded-full shrink-0" />
-                    <p className="text-slate-300 font-bold uppercase tracking-[0.2em] text-[10px]">{activeAlbum.date}</p>
+                    <p className="text-teal-800 font-bold uppercase tracking-[0.3em] text-[10px]">{activeAlbum.category}</p>
+                    <span className="w-1 h-1 bg-stone-400 rounded-full shrink-0" />
+                    <p className="text-slate-600 font-bold uppercase tracking-[0.2em] text-[10px]">{activeAlbum.date}</p>
                   </div>
-                  <h3 id="credential-preview-title" className="max-w-5xl text-xl md:text-4xl font-black text-white leading-tight">{activeAlbum.title}</h3>
+                  <h3 id="credential-preview-title" className="max-w-5xl text-xl md:text-4xl font-black text-[#14161A] leading-tight">{activeAlbum.title}</h3>
                 </div>
 
                 <div
@@ -344,16 +344,16 @@ export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: C
                       <button
                         onClick={prevSlide}
                         aria-label="Previous certificate image"
-                        className="absolute left-4 md:left-8 z-10 p-4 bg-white/10 hover:bg-white/20 rounded-full border border-white/10 transition-all opacity-100 md:opacity-0 group-hover:opacity-100 hover:scale-110"
+                        className="absolute left-4 md:left-8 z-10 p-4 bg-white/90 hover:bg-teal-50 rounded-full border border-stone-300 transition-all opacity-100 md:opacity-0 group-hover:opacity-100 hover:scale-110 shadow-sm"
                       >
-                        <ChevronLeft className="w-7 h-7 text-white" />
+                        <ChevronLeft className="w-7 h-7 text-[#14161A]" />
                       </button>
                       <button
                         onClick={nextSlide}
                         aria-label="Next certificate image"
-                        className="absolute right-4 md:right-8 z-10 p-4 bg-white/10 hover:bg-white/20 rounded-full border border-white/10 transition-all opacity-100 md:opacity-0 group-hover:opacity-100 hover:scale-110"
+                        className="absolute right-4 md:right-8 z-10 p-4 bg-white/90 hover:bg-teal-50 rounded-full border border-stone-300 transition-all opacity-100 md:opacity-0 group-hover:opacity-100 hover:scale-110 shadow-sm"
                       >
-                        <ChevronRight className="w-7 h-7 text-white" />
+                        <ChevronRight className="w-7 h-7 text-[#14161A]" />
                       </button>
                     </>
                   )}
@@ -374,7 +374,7 @@ export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: C
                             alt={`${activeAlbum.title} preview ${currentSlide + 1}`}
                             fill
                             sizes="(max-width: 768px) 100vw, 90vw"
-                            className="object-contain rounded-xl border border-white/10 shadow-[0_24px_100px_rgba(0,0,0,0.55)] select-none"
+                            className="object-contain rounded-xl border border-stone-300/80 shadow-[0_24px_80px_rgba(54,48,35,0.14)] select-none"
                             quality={100}
                             priority
                             onContextMenu={(e) => e.preventDefault()}
@@ -384,10 +384,10 @@ export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: C
                       </AnimatePresence>
                     </div>
                   ) : (
-                    <div className="mx-6 flex h-full max-w-2xl flex-col items-center justify-center rounded-[2rem] border border-cyan-300/20 bg-gradient-to-br from-slate-900/90 to-cyan-950/30 p-8 text-center shadow-[0_24px_100px_rgba(0,0,0,0.4)]">
-                      <Award className="mb-5 h-12 w-12 text-cyan-300" />
-                      <p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-200">Academic Recognition</p>
-                      <p className="mt-4 text-lg leading-relaxed text-slate-200">{activeAlbum.previewText}</p>
+                    <div className="mx-6 flex h-full max-w-2xl flex-col items-center justify-center rounded-[2rem] border border-teal-800/15 bg-gradient-to-br from-white to-teal-50 p-8 text-center shadow-[0_24px_80px_rgba(54,48,35,0.12)]">
+                      <Award className="mb-5 h-12 w-12 text-teal-700" />
+                      <p className="text-sm font-bold uppercase tracking-[0.25em] text-teal-800">Academic Recognition</p>
+                      <p className="mt-4 text-lg leading-relaxed text-slate-700">{activeAlbum.previewText}</p>
                     </div>
                   )}
                 </div>
@@ -402,10 +402,10 @@ export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: C
                         key={currentSlide}
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="max-w-4xl rounded-2xl border border-white/10 bg-white/5 px-5 py-3 backdrop-blur-md md:px-8"
+                        className="max-w-4xl rounded-2xl border border-stone-300 bg-white/85 px-5 py-3 shadow-sm backdrop-blur-md md:px-8"
                       >
-                        <p className="flex items-center justify-center gap-3 text-xs font-medium leading-relaxed text-slate-200 md:text-sm">
-                          <Info className="h-4 w-4 shrink-0 text-cyan-300" />
+                        <p className="flex items-center justify-center gap-3 text-xs font-medium leading-relaxed text-slate-700 md:text-sm">
+                          <Info className="h-4 w-4 shrink-0 text-teal-700" />
                           {activeAlbum.images[currentSlide].caption}
                         </p>
                       </motion.div>
@@ -414,7 +414,7 @@ export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: C
 
                   {activeAlbum.images.length > 1 && <div className="flex shrink-0 gap-3 py-2">
                     {activeAlbum.images.map((_, i) => (
-                      <div key={i} className={`h-1.5 rounded-full transition-all duration-500 ${i === currentSlide ? "w-10 bg-cyan-300" : "w-3 bg-white/20"}`} />
+                      <div key={i} className={`h-1.5 rounded-full transition-all duration-500 ${i === currentSlide ? "w-10 bg-teal-700" : "w-3 bg-stone-300"}`} />
                     ))}
                   </div>}
                 </div>
@@ -434,23 +434,23 @@ export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: C
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="mb-7 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-5 py-2"
+                  className="mb-7 inline-flex items-center gap-3 rounded-full border border-stone-300 bg-white/70 px-5 py-2"
                 >
-                  <LayoutGrid className="h-4 w-4 text-cyan-300" />
-                  <span className="text-xs font-bold uppercase tracking-[0.25em] text-slate-300">Verified Credentials</span>
+                  <LayoutGrid className="h-4 w-4 text-teal-700" />
+                  <span className="text-xs font-bold uppercase tracking-[0.25em] text-slate-600">Verified Credentials</span>
                 </motion.div>
-                <h2 className="mb-5 text-5xl font-black uppercase tracking-tighter text-transparent drop-shadow-2xl bg-clip-text bg-gradient-to-r from-cyan-200 to-sky-400 md:text-8xl">
+                <h2 className="mb-5 text-5xl font-black uppercase tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-teal-800 to-amber-700 md:text-8xl">
                   Certificates
                 </h2>
-                <p className="mx-auto max-w-2xl text-base font-medium tracking-wide text-slate-400 md:text-xl">
+                <p className="mx-auto max-w-2xl text-base font-medium tracking-wide text-slate-600 md:text-xl">
                   Professional certifications, research recognition, and academic honors.
                 </p>
               </div>
 
               {credentialSections.map((section) => (
                 <section key={section} aria-label={section} className="mb-14 last:mb-24">
-                  <div className="mb-6 flex items-end justify-between gap-4 border-b border-white/10 pb-4">
-                    <h3 className="text-2xl font-black tracking-tight text-white md:text-3xl">{section}</h3>
+                  <div className="mb-6 flex items-end justify-between gap-4 border-b border-stone-300 pb-4">
+                    <h3 className="text-2xl font-black tracking-tight text-[#14161A] md:text-3xl">{section}</h3>
                     <span className="shrink-0 text-xs font-semibold uppercase tracking-widest text-slate-500">
                       {certificateGroups.filter((group) => group.section === section).length} credentials
                     </span>
@@ -469,9 +469,9 @@ export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: C
                           setActiveAlbum(group);
                           setCurrentSlide(0);
                         }}
-                        className="group block w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-4 focus-visible:ring-offset-[#050811]"
+                        className="group block w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-4 focus-visible:ring-offset-[#FAF9F6]"
                       >
-                        <div className="glass-card relative mb-5 aspect-[4/3] overflow-hidden rounded-[1.75rem] transition duration-500 group-hover:-translate-y-1 group-hover:border-cyan-300/40 group-hover:shadow-[0_20px_55px_rgba(0,0,0,0.35)]">
+                        <div className="glass-card relative mb-5 aspect-[4/3] overflow-hidden rounded-[1.75rem] transition duration-500 group-hover:-translate-y-1 group-hover:border-teal-700/35 group-hover:shadow-[0_20px_55px_rgba(54,48,35,0.12)]">
                           {group.coverImage ? (
                             <Image
                               src={group.coverImage}
@@ -483,24 +483,24 @@ export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: C
                               onDragStart={(e) => e.preventDefault()}
                             />
                           ) : (
-                            <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/70 p-6 text-center">
-                              <Award className="mb-4 h-12 w-12 text-cyan-300" />
-                              <p className="text-xs font-bold uppercase tracking-[0.24em] text-cyan-200">Academic Merit</p>
-                              <p className="mt-2 text-2xl font-black text-white">O Grade · 90%+</p>
+                            <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-white via-stone-50 to-teal-50 p-6 text-center">
+                              <Award className="mb-4 h-12 w-12 text-teal-700" />
+                              <p className="text-xs font-bold uppercase tracking-[0.24em] text-teal-800">Academic Merit</p>
+                              <p className="mt-2 text-2xl font-black text-[#14161A]">O Grade · 90%+</p>
                             </div>
                           )}
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#050811]/95 via-[#050811]/10 to-transparent" />
-                          <span className="absolute right-4 top-4 rounded-full border border-white/15 bg-slate-950/80 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-cyan-100 backdrop-blur-md">
+                          <div className="absolute inset-0 bg-gradient-to-t from-white/75 via-white/5 to-transparent" />
+                          <span className="absolute right-4 top-4 rounded-full border border-stone-300 bg-white/90 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-teal-800 backdrop-blur-md">
                             {group.images.length > 0 ? `${group.images.length} ${group.images.length === 1 ? "image" : "images"}` : "Details"}
                           </span>
-                          <span className="absolute bottom-5 left-5 right-5 text-xs font-semibold uppercase tracking-[0.18em] text-slate-300">{group.category}</span>
+                          <span className="absolute bottom-5 left-5 right-5 text-xs font-semibold uppercase tracking-[0.18em] text-slate-700">{group.category}</span>
                         </div>
 
                         <div className="px-1">
-                          <h4 className="mb-2 text-lg font-bold leading-snug text-slate-100 transition-colors group-hover:text-cyan-200 md:text-xl">{group.title}</h4>
+                          <h4 className="mb-2 text-lg font-bold leading-snug text-[#202328] transition-colors group-hover:text-teal-800 md:text-xl">{group.title}</h4>
                           <div className="flex items-center justify-between gap-3 text-xs font-semibold text-slate-500">
                             <span>{group.date}</span>
-                            <span className="flex shrink-0 items-center gap-1 text-cyan-300 transition-transform group-hover:translate-x-1">
+                            <span className="flex shrink-0 items-center gap-1 text-teal-800 transition-transform group-hover:translate-x-1">
                               VIEW <ChevronRight className="h-4 w-4" />
                             </span>
                           </div>

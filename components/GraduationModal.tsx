@@ -63,7 +63,7 @@ export default function GraduationModal({ isOpen, onClose }: GraduationModalProp
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[9999] overflow-y-auto bg-slate-950/80 backdrop-blur-md flex justify-center p-4 md:p-10"
+          className="fixed inset-0 z-[9999] overflow-y-auto bg-[#14161A]/30 backdrop-blur-md flex justify-center p-4 md:p-10"
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
@@ -74,51 +74,51 @@ export default function GraduationModal({ isOpen, onClose }: GraduationModalProp
             animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ scale: 0.95, y: 20, opacity: 0 }}
             transition={{ type: "spring", duration: 0.5 }}
-            className="relative w-full max-w-5xl bg-slate-950/90 border border-white/10 text-slate-100 rounded-[2.5rem] shadow-[0_0_60px_rgba(0,0,0,0.85)] overflow-hidden my-auto pointer-events-auto"
+            className="relative w-full max-w-5xl bg-[#FAF9F6]/98 border border-stone-300 text-[#14161A] rounded-[2.5rem] shadow-[0_24px_80px_rgba(54,48,35,0.18)] overflow-hidden my-auto pointer-events-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Glowing Bar */}
-            <div className="h-2 w-full bg-gradient-to-r from-blue-500 via-cyan-500 to-teal-500" />
+            <div className="h-1.5 w-full bg-gradient-to-r from-teal-700 via-teal-500 to-amber-500" />
 
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="absolute top-6 right-6 p-2 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-full transition-all border border-slate-700 z-50"
+              className="absolute top-6 right-6 p-2 bg-white hover:bg-stone-100 text-slate-600 hover:text-[#14161A] rounded-full transition-all border border-stone-300 z-50"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
             </button>
 
             {/* Grid Watermark */}
-            <div className="absolute inset-0 pointer-events-none opacity-[0.03] bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:24px_24px] z-0" />
+            <div className="absolute inset-0 pointer-events-none opacity-[0.035] bg-[linear-gradient(to_right,#78756e_1px,transparent_1px),linear-gradient(to_bottom,#78756e_1px,transparent_1px)] bg-[size:24px_24px] z-0" />
 
             <div data-lenis-prevent className="relative p-6 md:p-10 z-10 max-h-[75vh] overflow-y-auto no-scrollbar">
               
               {/* Top Security Header */}
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-slate-800/80 pb-6">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-stone-300 pb-6">
                 <div>
-                  <span className="inline-flex items-center gap-2 px-3 py-1 bg-blue-500/10 border border-blue-500/30 text-blue-400 rounded-full text-[10px] font-bold uppercase tracking-wider mb-2">
+                  <span className="inline-flex items-center gap-2 px-3 py-1 bg-teal-50 border border-teal-700/20 text-teal-800 rounded-full text-[10px] font-bold uppercase tracking-wider mb-2">
                     <ShieldCheck className="w-3.5 h-3.5" /> University Records Verified
                   </span>
-                  <h1 className="text-2xl md:text-4xl font-extrabold text-white tracking-tight uppercase">
+                  <h1 className="text-2xl md:text-4xl font-extrabold text-[#14161A] tracking-tight uppercase">
                     B.Sc + B.Ed Integrated Degree
                   </h1>
-                  <p className="text-slate-400 text-sm font-semibold flex items-center gap-1.5 mt-1">
-                    <GraduationCap className="w-4 h-4 text-slate-400" /> Shri Krishna University, Chhatarpur, M.P.
+                  <p className="text-slate-600 text-sm font-semibold flex items-center gap-1.5 mt-1">
+                    <GraduationCap className="w-4 h-4 text-teal-700" /> Shri Krishna University, Chhatarpur, M.P.
                   </p>
                 </div>
                 
                 {/* Tab Switcher */}
-                <div className="flex flex-wrap w-full sm:w-auto bg-slate-900 border border-slate-800 p-1.5 rounded-2xl shrink-0 justify-center">
+                <div className="flex flex-wrap w-full sm:w-auto bg-stone-100 border border-stone-300 p-1.5 rounded-2xl shrink-0 justify-center">
                   <button
                     onClick={() => setActiveTab("dashboard")}
-                    className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 text-xs md:text-sm font-bold rounded-xl transition-all ${activeTab === "dashboard" ? "bg-blue-500 text-white shadow-lg shadow-blue-500/20" : "text-slate-400 hover:text-white"}`}
+                    className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 text-xs md:text-sm font-bold rounded-xl transition-all ${activeTab === "dashboard" ? "bg-teal-700 text-white shadow-lg shadow-teal-800/15" : "text-slate-600 hover:text-[#14161A]"}`}
                   >
                     <BarChart3 className="w-4 h-4" /> Semester Dashboard
                   </button>
                   <button
                     onClick={() => setActiveTab("documents")}
-                    className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 text-xs md:text-sm font-bold rounded-xl transition-all ${activeTab === "documents" ? "bg-blue-500 text-white shadow-lg shadow-blue-500/20" : "text-slate-400 hover:text-white"}`}
+                    className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 text-xs md:text-sm font-bold rounded-xl transition-all ${activeTab === "documents" ? "bg-teal-700 text-white shadow-lg shadow-teal-800/15" : "text-slate-600 hover:text-[#14161A]"}`}
                   >
                     <FileText className="w-4 h-4" /> Official Documents
                   </button>
@@ -126,22 +126,22 @@ export default function GraduationModal({ isOpen, onClose }: GraduationModalProp
               </div>
 
               {/* Student Meta Details */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-slate-950/40 border border-slate-800/80 rounded-2xl p-4 md:p-6 mb-8 text-xs md:text-sm font-medium">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-white/75 border border-stone-300 rounded-2xl p-4 md:p-6 mb-8 text-xs md:text-sm font-medium">
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase tracking-wider mb-1">Candidate</span>
-                  <span className="text-white font-bold flex items-center gap-1.5"><User className="w-3.5 h-3.5 text-slate-400" /> ADARSH PATHAK</span>
+                  <span className="text-[#14161A] font-bold flex items-center gap-1.5"><User className="w-3.5 h-3.5 text-teal-700" /> ADARSH PATHAK</span>
                 </div>
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase tracking-wider mb-1">Course Duration</span>
-                  <span className="text-white font-bold flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5 text-slate-400" /> 2020 - 2024</span>
+                  <span className="text-[#14161A] font-bold flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5 text-teal-700" /> 2020 - 2024</span>
                 </div>
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase tracking-wider mb-1">Aggregate Result</span>
-                  <span className="text-cyan-400 font-bold">7.50 CGPA (75.00%)</span>
+                  <span className="text-teal-800 font-bold">7.50 CGPA (75.00%)</span>
                 </div>
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase tracking-wider mb-1">Classification</span>
-                  <span className="text-emerald-400 font-bold flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> First Class</span>
+                  <span className="text-emerald-700 font-bold flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" /> First Class</span>
                 </div>
               </div>
 
@@ -152,24 +152,24 @@ export default function GraduationModal({ isOpen, onClose }: GraduationModalProp
                     {/* Semester Cards Grid */}
                     <div className="w-full lg:w-3/4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {semesterRecords.map((sem) => (
-                        <div key={sem.number} className="bg-slate-900/50 hover:bg-slate-900 border border-slate-800/80 hover:border-slate-700/80 rounded-2xl p-5 transition-all flex flex-col justify-between group">
+                        <div key={sem.number} className="bg-white/80 hover:bg-white border border-stone-300 hover:border-teal-700/30 rounded-2xl p-5 transition-all flex flex-col justify-between group shadow-sm">
                           <div>
                             <div className="flex items-center justify-between mb-2">
-                              <span className="text-xs font-black text-blue-400 uppercase tracking-widest">Semester {sem.number}</span>
-                              <span className="px-2 py-0.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded text-[10px] font-black uppercase font-mono">
+                              <span className="text-xs font-black text-teal-800 uppercase tracking-widest">Semester {sem.number}</span>
+                              <span className="px-2 py-0.5 bg-emerald-50 border border-emerald-700/20 text-emerald-700 rounded text-[10px] font-black uppercase font-mono">
                                 {sem.status}
                               </span>
                             </div>
-                            <h3 className="text-lg font-black text-white font-mono flex items-baseline gap-1 mb-2">
+                            <h3 className="text-lg font-black text-[#14161A] font-mono flex items-baseline gap-1 mb-2">
                               {sem.sgpa.toFixed(2)} <span className="text-xs text-slate-500 font-normal">SGPA</span>
                             </h3>
-                            <p className="text-slate-400 text-xs leading-relaxed mb-4">{sem.description}</p>
+                            <p className="text-slate-600 text-xs leading-relaxed mb-4">{sem.description}</p>
                           </div>
                           
                           {/* Subject tags */}
-                          <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-800/40">
+                          <div className="flex flex-wrap gap-1.5 pt-3 border-t border-stone-200">
                             {sem.focus.map((tag) => (
-                              <span key={tag} className="px-2 py-0.5 bg-slate-950 border border-slate-800/80 rounded-md text-[9px] font-semibold text-slate-500 uppercase tracking-wide">
+                              <span key={tag} className="px-2 py-0.5 bg-stone-50 border border-stone-300 rounded-md text-[9px] font-semibold text-slate-600 uppercase tracking-wide">
                                 {tag}
                               </span>
                             ))}
@@ -179,18 +179,18 @@ export default function GraduationModal({ isOpen, onClose }: GraduationModalProp
                     </div>
 
                     {/* Analytics Summary Panel */}
-                    <div className="w-full lg:w-1/4 bg-slate-900 border border-slate-800/80 rounded-3xl p-6 flex flex-col justify-between text-center relative overflow-hidden">
-                      <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-2xl pointer-events-none" />
+                    <div className="w-full lg:w-1/4 bg-stone-100 border border-stone-300 rounded-3xl p-6 flex flex-col justify-between text-center relative overflow-hidden">
+                      <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
                       
                       <div className="flex flex-col items-center">
                         <div className="w-32 h-32 relative flex items-center justify-center mb-4">
                           <svg className="w-full h-full transform -rotate-90">
-                            <circle cx="64" cy="64" r="56" className="stroke-slate-800 fill-none" strokeWidth="6" />
+                            <circle cx="64" cy="64" r="56" className="stroke-stone-300 fill-none" strokeWidth="6" />
                             <motion.circle
                               cx="64"
                               cy="64"
                               r="56"
-                              className="stroke-blue-500 fill-none"
+                              className="stroke-teal-700 fill-none"
                               strokeWidth="6"
                               strokeDasharray="351.8"
                               initial={{ strokeDashoffset: 351.8 }}
@@ -200,34 +200,34 @@ export default function GraduationModal({ isOpen, onClose }: GraduationModalProp
                             />
                           </svg>
                           <div className="absolute flex flex-col items-center">
-                            <span className="text-2xl font-black text-white font-mono">7.50</span>
-                            <span className="text-[9px] text-blue-400 font-bold uppercase tracking-widest mt-0.5">CGPA</span>
+                            <span className="text-2xl font-black text-[#14161A] font-mono">7.50</span>
+                            <span className="text-[9px] text-teal-800 font-bold uppercase tracking-widest mt-0.5">CGPA</span>
                           </div>
                         </div>
                         
-                        <h2 className="text-white font-black text-lg mb-1">Graduation Summary</h2>
-                        <p className="text-slate-400 text-xs px-2 mb-6">4-Year Integrated Bachelor of Science & Education Program</p>
+                        <h2 className="text-[#14161A] font-black text-lg mb-1">Graduation Summary</h2>
+                        <p className="text-slate-600 text-xs px-2 mb-6">4-Year Integrated Bachelor of Science & Education Program</p>
                       </div>
 
                       <div className="space-y-4">
-                        <div className="bg-slate-950/40 border border-slate-850 rounded-xl p-3">
+                        <div className="bg-white/80 border border-stone-300 rounded-xl p-3">
                           <span className="text-slate-500 block text-[9px] uppercase tracking-wider mb-0.5">Total Semesters</span>
-                          <span className="text-white font-bold text-sm">8 Semesters Completed</span>
+                          <span className="text-[#14161A] font-bold text-sm">8 Semesters Completed</span>
                         </div>
-                        <div className="bg-slate-950/40 border border-slate-850 rounded-xl p-3">
+                        <div className="bg-white/80 border border-stone-300 rounded-xl p-3">
                           <span className="text-slate-500 block text-[9px] uppercase tracking-wider mb-0.5">Aggregate Percentage</span>
-                          <span className="text-cyan-400 font-bold text-sm">75.00%</span>
+                          <span className="text-teal-800 font-bold text-sm">75.00%</span>
                         </div>
                       </div>
                     </div>
                   </div>
                 ) : (
                   /* Documents Slider Tab */
-                  <div className="flex flex-col items-center justify-center bg-slate-950/20 border border-slate-800/60 rounded-3xl p-4 md:p-8 relative min-h-[50vh]">
+                  <div className="flex flex-col items-center justify-center bg-white/70 border border-stone-300 rounded-3xl p-4 md:p-8 relative min-h-[50vh]">
                     
                     {/* Slide Selector Buttons */}
                     <div className="absolute top-6 right-6 flex items-center gap-2 z-10">
-                      <span className="text-xs font-bold text-slate-500 uppercase tracking-widest bg-slate-900/60 px-3 py-1.5 border border-slate-850 rounded-xl">
+                      <span className="text-xs font-bold text-slate-600 uppercase tracking-widest bg-white/90 px-3 py-1.5 border border-stone-300 rounded-xl">
                         {docIndex + 1} / {officialDocs.length}
                       </span>
                     </div>
@@ -235,13 +235,13 @@ export default function GraduationModal({ isOpen, onClose }: GraduationModalProp
                     {/* Navigation Arrows */}
                     <button 
                       onClick={prevDoc}
-                      className="absolute left-4 z-10 p-3 bg-slate-900/80 hover:bg-slate-800 text-white rounded-full border border-slate-800 transition-all hover:scale-110 active:scale-95"
+                      className="absolute left-4 z-10 p-3 bg-white hover:bg-teal-50 text-[#14161A] rounded-full border border-stone-300 transition-all hover:scale-110 active:scale-95"
                     >
                       <ChevronLeft className="w-6 h-6" />
                     </button>
                     <button 
                       onClick={nextDoc}
-                      className="absolute right-4 z-10 p-3 bg-slate-900/80 hover:bg-slate-800 text-white rounded-full border border-slate-800 transition-all hover:scale-110 active:scale-95"
+                      className="absolute right-4 z-10 p-3 bg-white hover:bg-teal-50 text-[#14161A] rounded-full border border-stone-300 transition-all hover:scale-110 active:scale-95"
                     >
                       <ChevronRight className="w-6 h-6" />
                     </button>
@@ -260,7 +260,7 @@ export default function GraduationModal({ isOpen, onClose }: GraduationModalProp
                           <Image
                             src={officialDocs[docIndex].src}
                             alt={officialDocs[docIndex].title}
-                            className="object-contain w-full h-full rounded-xl border border-slate-800/80 select-none shadow-2xl"
+                            className="object-contain w-full h-full rounded-xl border border-stone-300/80 select-none shadow-[0_16px_50px_rgba(54,48,35,0.12)]"
                             quality={100}
                             priority
                             onContextMenu={(e) => e.preventDefault()}
@@ -276,12 +276,12 @@ export default function GraduationModal({ isOpen, onClose }: GraduationModalProp
                         key={docIndex}
                         initial={{ opacity: 0, y: 5 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="px-6 py-4 bg-slate-900/60 border border-slate-850 rounded-2xl backdrop-blur-sm"
+                        className="px-6 py-4 bg-white/90 border border-stone-300 rounded-2xl shadow-sm backdrop-blur-sm"
                       >
-                        <h3 className="text-white font-extrabold text-sm md:text-base uppercase tracking-wider mb-1">
+                        <h3 className="text-[#14161A] font-extrabold text-sm md:text-base uppercase tracking-wider mb-1">
                           {officialDocs[docIndex].title}
                         </h3>
-                        <p className="text-slate-400 text-[10px] md:text-xs leading-relaxed italic tracking-wide">
+                        <p className="text-slate-600 text-[10px] md:text-xs leading-relaxed italic tracking-wide">
                           {officialDocs[docIndex].desc}
                         </p>
                       </motion.div>
