@@ -1,16 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 const Scene = dynamic(() => import("@/components/Scene"), { ssr: false });
 import CertificatesModal from "@/components/CertificatesModal";
 import GraduationModal from "@/components/GraduationModal";
 import Lenis from "lenis";
-import { Phone, Mail, Linkedin, Instagram, ArrowRight, CheckCircle2, Award, Github, Eye } from "lucide-react";
+import { Phone, Mail, Linkedin, Instagram, ArrowRight, CheckCircle2, Award, Github, Eye, Volume2, VolumeX } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import EduLightbox from "@/components/EduLightbox";
-import AudioControls from "@/components/AudioControls";
+import AudioControls, { type AudioControlsHandle } from "@/components/AudioControls";
 import smartMedboxImage from "@/src/assets/images/SmartMedbox.png";
 
 // Academic Assets
@@ -24,7 +24,8 @@ import arudanCert from "@/src/assets/images/Auradhan.jpg";
 export default function Portfolio() {
   const [mounted, setMounted] = useState(false);
   const [avatarSrc, setAvatarSrc] = useState("/avatar-3d.png");
-  const [showSecondaryAvatar, setShowSecondaryAvatar] = useState(true);
+  const [audioMuted, setAudioMuted] = useState(false);
+  const audioControlsRef = useRef<AudioControlsHandle>(null);
   const [isCertModalOpen, setIsCertModalOpen] = useState(false);
   const [initialAlbumId, setInitialAlbumId] = useState<string | undefined>(undefined);
   const [eduLightboxData, setEduLightboxData] = useState<{ isOpen: boolean; images: { src: any; caption: string }[]; title: string }>({
@@ -95,6 +96,16 @@ export default function Portfolio() {
             Adarsh Pathak
           </div>
           <div className="flex items-center gap-2 md:gap-4">
+            <button
+              type="button"
+              onClick={() => audioControlsRef.current?.toggleMute()}
+              aria-pressed={audioMuted}
+              aria-label={audioMuted ? "Unmute audio" : "Mute audio"}
+              className="px-3 py-1.5 md:px-5 md:py-3 bg-white/80 hover:bg-teal-50 border border-stone-300 rounded-full transition-all duration-300 font-bold text-xs md:text-sm flex items-center gap-2 text-teal-800 shadow-sm"
+            >
+              {audioMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              {audioMuted ? "Unmute" : "Mute"}
+            </button>
             <a 
               href="/adarsh_cv.pdf" 
               download="Adarsh_Pathak_Resume.pdf"
@@ -118,6 +129,22 @@ export default function Portfolio() {
               IoT &amp; AI Researcher | Full-Stack Developer
             </p>
             <p className="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-amber-800">MCA &apos;27 @ LPU</p>
+            <div className="relative mx-auto mt-5 h-32 w-28 overflow-hidden rounded-[1.75rem] border border-teal-700/15 bg-gradient-to-br from-white to-teal-50/70 shadow-[0_12px_30px_rgba(54,48,35,0.12)]">
+              <Image
+                src={avatarSrc}
+                alt="3D portrait of Adarsh Pathak"
+                fill
+                sizes="112px"
+                priority
+                className="object-contain object-center select-none"
+                onError={() => setAvatarSrc("/placeholder-user.jpg")}
+                onContextMenu={(event) => event.preventDefault()}
+                onDragStart={(event) => event.preventDefault()}
+              />
+            </div>
+            <p className="mt-2 text-sm sm:text-base font-semibold italic tracking-wide text-slate-700">
+              I finish what I start.
+            </p>
             <div className="mt-10 flex flex-wrap justify-center gap-4 md:gap-6 pointer-events-auto">
               <button 
                 onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
@@ -138,7 +165,7 @@ export default function Portfolio() {
                 View Credentials
               </button>
             </div>
-            <AudioControls />
+            <AudioControls ref={audioControlsRef} onMutedChange={setAudioMuted} />
           </div>
         </section>
 
@@ -151,13 +178,13 @@ export default function Portfolio() {
               </h2>
               <div className="space-y-6 text-[#454951] text-base md:text-xl leading-relaxed font-medium">
                 <p>
-                  Hailing from Pratapgarh—a city globally recognized for its massive agricultural export of Amla—I was raised with a strong foundation in discipline and community values. These early experiences shaped my rigorous approach to problem-solving.
+                  Hailing from Pratapgarh, Uttar Pradesh, my roots shaped my commitment to practical problem-solving and community-focused technology.
                 </p>
                 <p>
-                  As a former Kabaddi team captain and Gold Medalist, I developed resilience and strategic leadership. Later, while completing my B.Sc with B.Ed, I taught Mathematics, refining my ability to deconstruct complex technical challenges into manageable solutions.
+                  I am pursuing a general MCA (2027 batch) at Lovely Professional University in Phagwara, alongside NIELIT A Level, building on my B.Sc. + B.Ed. background and NIELIT O Level.
                 </p>
                 <p>
-                  Currently pursuing my general MCA at Lovely Professional University, my goal is to excel as an <span className="text-teal-800 font-bold">IoT &amp; AI Engineer and Full-Stack Developer</span>—building intelligent hardware-software systems, scalable web applications, and cloud-ready solutions.
+                  As IEEE Student Branch Web Coordinator at LPU, I presented my IICTDS-2026 IoMT research paper and filed patent work on smart umbrella and IoMT medicine-box concepts. With Oracle certifications and a Certificate of Merit (O Grade, 90%+), I am building practical IoT, AI, and full-stack software.
                 </p>
               </div>
             </div>
@@ -168,29 +195,11 @@ export default function Portfolio() {
                 alt="3D avatar of Adarsh Pathak"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                priority
                 className="object-contain p-6 md:p-10 transition-transform duration-700 group-hover:scale-[1.03] select-none"
                 onError={() => setAvatarSrc("/placeholder-user.jpg")}
                 onContextMenu={(e) => e.preventDefault()}
                 onDragStart={(e) => e.preventDefault()}
               />
-              {showSecondaryAvatar && (
-                <div className="absolute bottom-5 right-5 h-20 w-20 overflow-hidden rounded-full border-2 border-white bg-white shadow-lg ring-1 ring-amber-500/30 md:bottom-7 md:right-7 md:h-24 md:w-24">
-                  <Image
-                    src="/avatar-3d-alt.png"
-                    alt="Alternate 3D avatar accent"
-                    fill
-                    sizes="96px"
-                    className="object-cover"
-                    onError={() => setShowSecondaryAvatar(false)}
-                    onContextMenu={(e) => e.preventDefault()}
-                    onDragStart={(e) => e.preventDefault()}
-                  />
-                </div>
-              )}
-              <div className="absolute bottom-5 left-5 max-w-[70%] rounded-2xl border border-white/80 bg-white/85 px-4 py-3 shadow-sm backdrop-blur-md md:bottom-7 md:left-7">
-                <p className="text-sm font-bold text-[#14161A] md:text-base">“I finish whatever I start, no matter the effort.”</p>
-              </div>
             </div>
           </div>
         </section>
@@ -456,13 +465,17 @@ export default function Portfolio() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
               {[
+                { title: "GrowNear", image: null, tech: "NEXT.JS", period: null, repo: null, liveUrl: null, featured: false, bullets: [
+                  "Built a local feed and listing grid for browsing nearby listings.",
+                  "Added direct messaging and a mobile bottom-navigation layout for quick access across the app."
+                ]},
                 { title: "IoMT Smart Medication Management Framework (IICTDS-2026)", image: smartMedboxImage, tech: "IoT, ESP32, AI/ML, RESEARCH", period: "Jan 2026 – May 2026", repo: null, liveUrl: null, featured: true, bullets: [
-                  "Designed a four-layer IoMT framework for home-based medication management featuring local-first execution and digitally signed schedules.",
-                  "Integrated sensor-based access monitoring, emergency SOS alerts, and Monte Carlo simulation across 50 virtual users (30 days, 1,000 iterations)."
+                  "Designed a four-layer, local-first IoMT medication monitoring framework with digitally signed schedules.",
+                  "Added sensor-based access monitoring and emergency SOS alerts, then evaluated the framework with Monte Carlo simulations across 50 virtual users over 30 days and 1,000 iterations."
                 ]},
                 { title: "3D Interactive Developer Portfolio", image: null, tech: "NEXT.JS, THREE.JS, TAILWIND CSS, VERCEL", period: "Oct 2025 – Jan 2026", repo: null, liveUrl: "https://adarsh-tau.vercel.app/", featured: false, bullets: [
-                  "Built and deployed a 3D interactive personal portfolio featuring custom canvas visuals, responsive dark UI, and front-end content protections.",
-                  "Deployed on Vercel with optimized performance and clean component architecture."
+                  "Built a 3D interactive portfolio with custom canvas visuals, a warm-cream editorial interface, audio controls, and front-end content protections.",
+                  "Deployed on Vercel with responsive layouts, optimized performance, and clean component architecture."
                 ]},
                 { title: "MultiShop E-Commerce Platform", image: "/multishop.png", tech: "DJANGO, MYSQL, BOOTSTRAP", period: "May 2024 – Oct 2024", repo: "MultiShop", liveUrl: null, featured: false, bullets: [
                   "Architected a scalable online retail ecosystem with secure JWT authentication and dynamic product catalog management.",
@@ -507,7 +520,7 @@ export default function Portfolio() {
                   <div className="p-8">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
                       <h3 className="text-xl md:text-2xl font-bold text-[#14161A] group-hover:text-teal-800 transition-colors tracking-tight">{proj.title}</h3>
-                      <span className="text-xs text-muted-foreground font-medium">{proj.period}</span>
+                      {proj.period && <span className="text-xs text-muted-foreground font-medium">{proj.period}</span>}
                     </div>
                     <ul className="text-foreground/70 text-sm md:text-base leading-relaxed font-medium flex-grow mb-8 space-y-2 list-disc list-inside">
                       {proj.bullets.map((b, i) => <li key={i}>{b}</li>)}

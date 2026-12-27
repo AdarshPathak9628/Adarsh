@@ -40,7 +40,7 @@ export default function RootLayout({
       <body className={`font-sans ${inter.variable} antialiased select-none`}>
         <AntiTheft />
         <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
-        <Analytics />
+        {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>
   )
