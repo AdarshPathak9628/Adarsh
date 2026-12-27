@@ -5,7 +5,6 @@ import { useRef, useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useTheme } from "next-themes";
 import profileImg from "../src/assets/images/My profile image.png";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -123,45 +122,43 @@ const ProfileCard = () => {
 
 /* ─── Main Scene ─── */
 const SceneContent = () => {
-  const { theme } = useTheme();
-  
   return (
     <group>
       {/* Base Ground */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2, 0]} receiveShadow>
         <planeGeometry args={[120, 120]} />
-        <meshPhysicalMaterial color={theme === "dark" ? "#030712" : "#ffffff"} metalness={0.95} roughness={0.5} clearcoat={0.05} />
+        <meshPhysicalMaterial color="#070d18" metalness={0.95} roughness={0.5} clearcoat={0.05} />
       </mesh>
       
       {/* Very Subtle Grid */}
-      <gridHelper args={[100, 80, theme === "dark" ? "#0a1628" : "#cbd5e1", theme === "dark" ? "#050a12" : "#f1f5f9"]} position={[0, -1.95, 0]} />
+      <gridHelper args={[100, 80, "#0b1c2a", "#080f1c"]} position={[0, -1.95, 0]} />
 
       {/* ── Zone 1: Hero ── */}
       <group position={[0, 0, -20]}>
-        <WireframeSphere position={[-5, 5, -4]} radius={6} color={theme === "dark" ? "#0c4a6e" : "#0f172a"} />
-        <OrbitRing position={[-5, 5, -4]} radius={8} color={theme === "dark" ? "#155e75" : "#1e3a8a"} speed={0.1} />
+        <WireframeSphere position={[-5, 5, -4]} radius={6} color="#0c4a6e" />
+        <OrbitRing position={[-5, 5, -4]} radius={8} color="#155e75" speed={0.1} />
       </group>
 
       {/* ── Zone 2: Education ── */}
       <group position={[-5, 0, -5]}>
-        <WireframeSphere position={[0, 5, 0]} radius={3.5} color={theme === "dark" ? "#312e81" : "#172554"} />
-        <OrbitRing position={[0, 5, 0]} radius={5} color={theme === "dark" ? "#4338ca" : "#1e3a8a"} speed={0.12} />
+        <WireframeSphere position={[0, 5, 0]} radius={3.5} color="#17334b" />
+        <OrbitRing position={[0, 5, 0]} radius={5} color="#164e63" speed={0.12} />
       </group>
 
       {/* ── Zone 3: Experience ── */}
       <group position={[2, 0, 5]}>
-        <WireframeSphere position={[0, 4, 0]} radius={3} color={theme === "dark" ? "#1e3a5f" : "#0f172a"} />
-        <OrbitRing position={[0, 4, 0]} radius={4.5} color={theme === "dark" ? "#1e40af" : "#1e3a8a"} speed={0.08} />
+        <WireframeSphere position={[0, 4, 0]} radius={3} color="#1e3a5f" />
+        <OrbitRing position={[0, 4, 0]} radius={4.5} color="#1e40af" speed={0.08} />
       </group>
 
       {/* ── Zone 4: Projects ── */}
       <group position={[15, 0, 10]}>
-        <WireframeSphere position={[0, 5, 0]} radius={3} color={theme === "dark" ? "#164e63" : "#0f172a"} />
-        <OrbitRing position={[0, 5, 0]} radius={4.5} color={theme === "dark" ? "#0e7490" : "#172554"} speed={0.1} />
+        <WireframeSphere position={[0, 5, 0]} radius={3} color="#164e63" />
+        <OrbitRing position={[0, 5, 0]} radius={4.5} color="#0e7490" speed={0.1} />
       </group>
 
       {/* Particles */}
-      <FloatingParticles count={120} area={70} color={theme === "dark" ? "#0c4a6e" : "#0f172a"} />
+      <FloatingParticles count={120} area={70} color="#0c4a6e" />
     </group>
   );
 };
@@ -174,13 +171,10 @@ const CameraAndLighting = () => {
   const pointLightRef = useRef<THREE.PointLight>(null);
   const { scene } = useThree();
 
-  const { theme } = useTheme();
-  
   useEffect(() => {
-    const isDark = theme === "dark";
-    const initialBgColor = new THREE.Color(isDark ? "#020617" : "#f8fafc");
-    scene.background = initialBgColor;
-    scene.fog = new THREE.FogExp2(initialBgColor, isDark ? 0.012 : 0.008);
+    const initialBgColor = new THREE.Color("#050811");
+    scene.background = null;
+    scene.fog = new THREE.FogExp2(initialBgColor, 0.012);
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -198,16 +192,11 @@ const CameraAndLighting = () => {
       { x: 15, y: 10, z: 20 },
     ];
 
-    const colors = isDark ? [
-      new THREE.Color("#020617"),
-      new THREE.Color("#010a14"),
-      new THREE.Color("#00081a"),
-      new THREE.Color("#040510"),
-    ] : [
-      new THREE.Color("#f8fafc"),
-      new THREE.Color("#f1f5f9"),
-      new THREE.Color("#e2e8f0"),
-      new THREE.Color("#f8fafc"),
+    const colors = [
+      new THREE.Color("#050811"),
+      new THREE.Color("#07101c"),
+      new THREE.Color("#081321"),
+      new THREE.Color("#0a0f1e"),
     ];
 
     if (pointLightRef.current) {
@@ -218,13 +207,12 @@ const CameraAndLighting = () => {
       tl.to(cameraRef.current!.position, { x: point.x, y: point.y, z: point.z, ease: "power2.inOut" }, index * 2);
       tl.to(pointLightRef.current!.position, { x: point.x, y: point.y + 2, z: point.z, ease: "power2.inOut" }, index * 2);
 
-      tl.to(scene.background, { r: colors[index].r, g: colors[index].g, b: colors[index].b, ease: "none" }, index * 2);
       tl.to((scene.fog as THREE.FogExp2).color, { r: colors[index].r, g: colors[index].g, b: colors[index].b, ease: "none" }, index * 2);
       tl.to(ambientLightRef.current!.color, { r: colors[index].r, g: colors[index].g, b: colors[index].b, ease: "none" }, index * 2);
     });
 
     return () => { tl.kill(); };
-  }, [scene, theme]);
+  }, [scene]);
 
   return (
     <>
@@ -246,8 +234,8 @@ const CameraAndLighting = () => {
 
 export default function Scene() {
   return (
-    <div className="fixed top-0 left-0 w-full h-screen z-0 bg-background transition-colors duration-300">
-      <Canvas shadows gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1 }}>
+    <div className="scene-background fixed top-0 left-0 w-full h-screen z-0">
+      <Canvas shadows gl={{ alpha: true, antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1 }}>
         <CameraAndLighting />
         <SceneContent />
       </Canvas>

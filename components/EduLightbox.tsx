@@ -134,8 +134,8 @@ export default function EduLightbox({ isOpen, onClose, images, title }: EduLight
                 animate={{ opacity: 1, y: 0 }}
                 className="px-6 md:px-10 py-4 md:py-5 max-w-4xl"
               >
-                <p className="text-zinc-800 dark:text-gray-200 text-xs md:text-base font-bold italic tracking-wide flex items-center justify-center gap-3 md:gap-4 text-center leading-relaxed drop-shadow-md">
-                  <Info className="w-4 h-4 md:w-5 md:h-5 flex-shrink-0 text-cyan-500 dark:text-cyan-400" /> {images[currentIndex].caption}
+                <p className="text-slate-200 text-xs md:text-base font-bold italic tracking-wide flex items-center justify-center gap-3 md:gap-4 text-center leading-relaxed drop-shadow-md">
+                  <Info className="w-4 h-4 md:w-5 md:h-5 flex-shrink-0 text-cyan-300" /> {images[currentIndex].caption}
                 </p>
               </motion.div>
             </div>

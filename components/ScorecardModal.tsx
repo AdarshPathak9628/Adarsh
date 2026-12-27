@@ -100,7 +100,7 @@ export default function ScorecardModal({ isOpen, onClose, grade }: ScorecardModa
             animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ scale: 0.95, y: 20, opacity: 0 }}
             transition={{ type: "spring", duration: 0.5 }}
-            className="relative w-full max-w-4xl bg-slate-900/90 dark:bg-slate-950/95 border border-slate-800 text-slate-100 rounded-[2.5rem] shadow-[0_0_50px_rgba(0,0,0,0.8)] overflow-hidden my-auto pointer-events-auto"
+            className="relative w-full max-w-4xl bg-slate-950/90 border border-white/10 text-slate-100 rounded-[2.5rem] shadow-[0_0_50px_rgba(0,0,0,0.8)] overflow-hidden my-auto pointer-events-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Colored Bar */}

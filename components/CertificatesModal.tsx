@@ -1,13 +1,19 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Award, Database, Code, BrainCircuit, Cloud, ShieldCheck, Trophy, Target, BookOpen, BarChart3, GraduationCap, CheckCircle2, ChevronLeft, ChevronRight, LayoutGrid, Info } from "lucide-react";
+import { X, Award, ChevronLeft, ChevronRight, LayoutGrid, Info } from "lucide-react";
 import Image from "next/image";
+import type { StaticImageData } from "next/image";
 
-// Image Imports
+// Oracle, research, and recognition credentials
 import oracleDb from "../src/assets/images/Oracle_Cloud_Database.jpg";
 import oracleInfra from "../src/assets/images/Oracle_Cloud_Infrastructure.jpg";
+import oracleDbBadge from "../src/assets/images/ODBCS25CP.jpeg";
+import oracleAgenticAi from "../src/assets/images/Screenshot 2026-12-04 140004.png";
+import researchPresentation from "../src/assets/images/Resurch_paper.png";
+import ieeeWebCoordinator from "../src/assets/images/IEEE_Webcordinator.png";
+import oracleDataScienceDetails from "../src/assets/images/Screenshot 2026-12-04 140900.png";
 import eventEye1 from "../src/assets/images/EventEye1.jpeg";
 import eventEye2 from "../src/assets/images/EventEye2.jpg";
 import eventEye3 from "../src/assets/images/EventEye3.jpg";
@@ -37,43 +43,94 @@ interface CertificatesModalProps {
 }
 
 interface CertImage {
-  src: any;
+  src: StaticImageData;
   caption: string;
-  rotate?: number;
 }
 
 interface AlbumGroup {
   id: string;
   title: string;
+  section: "Oracle Cloud & AI" | "Academic & Research" | "Technical & Honors";
   category: string;
-  description: string;
-  whyDevOps: string;
-  coverImage: any;
+  coverImage: StaticImageData | null;
   images: CertImage[];
+  previewText?: string;
   date: string;
-  rotate?: number;
 }
 
 const certificateGroups: AlbumGroup[] = [
   {
-    id: "oracle",
-    title: "Oracle Cloud Professional",
-    category: "Cloud Engineering",
-    description: "Certified expertise in OCI database services and infrastructure data science.",
-    whyDevOps: "Validates capability to architect and manage high-availability cloud environments and data-driven infrastructure automation.",
-    coverImage: oracleDb,
+    id: "oracle-data-science",
+    title: "Oracle Cloud Infrastructure 2025 Certified Data Science Professional",
+    section: "Oracle Cloud & AI",
+    category: "Oracle Professional Certification",
+    coverImage: oracleInfra,
     images: [
-      { src: oracleDb, caption: "Mastery of enterprise-grade Oracle Cloud Database deployments and lifecycle management." },
-      { src: oracleInfra, caption: "Validation of advanced OCI infrastructure design and data science environment orchestration." }
+      { src: oracleInfra, caption: "Oracle Cloud Infrastructure 2025 Certified Data Science Professional." },
+      { src: oracleDataScienceDetails, caption: "Oracle certification details confirming the Data Science Professional credential." }
     ],
     date: "Oct 2025"
   },
   {
+    id: "oracle-database",
+    title: "Oracle Cloud Database Services 2025 Certified Professional",
+    section: "Oracle Cloud & AI",
+    category: "Oracle Professional Certification",
+    coverImage: oracleDb,
+    images: [
+      { src: oracleDb, caption: "Oracle Cloud Database Services 2025 Certified Professional certificate." },
+      { src: oracleDbBadge, caption: "Oracle Cloud Database Services 2025 certification badge." }
+    ],
+    date: "Oct 2025"
+  },
+  {
+    id: "oracle-agentic-ai",
+    title: "Oracle Agentic AI Certified Foundations Associate",
+    section: "Oracle Cloud & AI",
+    category: "Oracle Foundations Certification",
+    coverImage: oracleAgenticAi,
+    images: [
+      { src: oracleAgenticAi, caption: "Oracle Agentic AI Certified Foundations Associate certificate, issued October 2026." }
+    ],
+    date: "Oct 2026"
+  },
+  {
+    id: "iictds-presentation",
+    title: "IICTDS-2026 Research Paper Presentation Certificate (NMIMS Chandigarh)",
+    section: "Academic & Research",
+    category: "NMIMS Chandigarh · Paper 38",
+    coverImage: researchPresentation,
+    images: [
+      { src: researchPresentation, caption: "Certificate of presentation for the IoMT smart medication management framework at IICTDS-2026, NMIMS Chandigarh." }
+    ],
+    date: "Dec 2026"
+  },
+  {
+    id: "dsa-merit",
+    title: "Certificate of Merit ('O' Grade, 90%+) — DSA Accelerator Program, LPU",
+    section: "Academic & Research",
+    category: "O Grade · 90%+",
+    coverImage: null,
+    images: [],
+    previewText: "Awarded an O Grade (90%+) in the DSA Accelerator Program at Lovely Professional University.",
+    date: "LPU"
+  },
+  {
+    id: "websprint-recognition",
+    title: "IEEE WebSprint 2026 Certificate of Recognition",
+    section: "Technical & Honors",
+    category: "IEEE Student Branch · LPU",
+    coverImage: ieeeWebCoordinator,
+    images: [
+      { src: ieeeWebCoordinator, caption: "LPU School of Computer Applications Certificate of Recognition for coordinating WebSprint 2026 with the IEEE Student Branch." }
+    ],
+    date: "Oct 2026"
+  },
+  {
     id: "ibm",
     title: "IBM Professional Data Science",
+    section: "Academic & Research",
     category: "Data Engineering",
-    description: "Comprehensive mastery of Python for Data Science, Reporting, and Enterprise Analytics.",
-    whyDevOps: "Essential for data-driven DevOps: enables the creation of automated monitoring pipelines and sophisticated infrastructure telemetry.",
     coverImage: ibmPy,
     images: [
       { src: ibmPy, caption: "Demonstrated proficiency in Python programming for automation, data processing, and infrastructure scripting." },
@@ -86,9 +143,8 @@ const certificateGroups: AlbumGroup[] = [
   {
     id: "ieee",
     title: "IEEE Professional Recognition",
+    section: "Technical & Honors",
     category: "Technical Leadership",
-    description: "Professional membership and recognition for technical contributions within the global IEEE community.",
-    whyDevOps: "Represents commitment to global technical standards and engagement with the world's largest professional organization for technology.",
     coverImage: ieeeCert,
     images: [
       { src: ieeeCert, caption: "Recognized by the IEEE for technical contributions and professional development in the field of engineering and technology." }
@@ -98,9 +154,8 @@ const certificateGroups: AlbumGroup[] = [
   {
     id: "ccc",
     title: "CCC (Course on Computer Concepts) - NIELIT",
+    section: "Technical & Honors",
     category: "IT Foundation",
-    description: "Official NIELIT certification validating core computer literacy and digital concepts.",
-    whyDevOps: "Establishes a solid foundational understanding of operating systems, GUI-based computing, and digital information management.",
     coverImage: cccCert,
     images: [
       { src: cccCert, caption: "Certified in foundational IT concepts, operating systems, and digital literacy by NIELIT." }
@@ -110,9 +165,8 @@ const certificateGroups: AlbumGroup[] = [
   {
     id: "tally",
     title: "Tally Certification",
+    section: "Technical & Honors",
     category: "Enterprise Systems",
-    description: "Expertise in managing enterprise resources, financial accounting, and inventory using Tally systems.",
-    whyDevOps: "Demonstrates capability in managing structured enterprise data and financial logic, key for business-aligned technical leadership.",
     coverImage: tallyCert,
     images: [
       { src: tallyCert, caption: "Validated expertise in enterprise resource planning, financial accounting, and inventory management using Tally." }
@@ -122,9 +176,8 @@ const certificateGroups: AlbumGroup[] = [
   {
     id: "eventeye",
     title: "Eventeye Achievements",
+    section: "Technical & Honors",
     category: "Hackathons & Strategy",
-    description: "1st Place victories and advanced momentum certificates from competitive technical challenges.",
-    whyDevOps: "Proves rapid problem-solving, strategic leadership, and the ability to build production-ready solutions under extreme pressure.",
     coverImage: eventEye1,
     images: [
       { src: eventEye1, caption: "Secured 1st position in 24h HackManthan by solving complex algorithmic challenges at scale." },
@@ -137,9 +190,8 @@ const certificateGroups: AlbumGroup[] = [
   {
     id: "cybersecurity",
     title: "Government Recognition (J&K Cybersecurity)",
+    section: "Technical & Honors",
     category: "Digital Security",
-    description: "Awarded by the Government of Jammu & Kashmir for excellence in digital literacy and cybersecurity fundamentals.",
-    whyDevOps: "Security is a core pillar of DevOps (DevSecOps). This certification validates a strong foundation in threat mitigation and secure infrastructure practices.",
     coverImage: cyberJandK,
     images: [
       { src: cyberJandK, caption: "Verified expertise in cybersecurity fundamentals and threat mitigation strategies for secure systems." }
@@ -149,9 +201,8 @@ const certificateGroups: AlbumGroup[] = [
   {
     id: "ideathon",
     title: "Ideathons & Patent Drafts",
+    section: "Technical & Honors",
     category: "IoT & Innovation",
-    description: "Patent-drafted 'Smart Umbrella' system featuring advanced IoT sensors and emergency alert logic.",
-    whyDevOps: "Bridges the gap between physical infrastructure and digital logic. Demonstrates expertise in sensor integration, predictive analytics, and resilient system design.",
     coverImage: ideathonCert,
     images: [
       { src: ideathonCert, caption: "Architected an IoT-enabled Context-Aware Smart Umbrella featuring predictive weather API integration, piezoelectric energy harvesting, and emergency alert systems." }
@@ -161,9 +212,8 @@ const certificateGroups: AlbumGroup[] = [
   {
     id: "simplilearn",
     title: "Simplilearn Technical Mastery",
+    section: "Technical & Honors",
     category: "AI & SQL Analytics",
-    description: "Professional certifications in Machine Learning algorithms and Databricks SQL Analytics.",
-    whyDevOps: "Bridges the gap between AI and Infrastructure, enabling AI-Ops and highly optimized database querying for system performance.",
     coverImage: simpliML,
     images: [
       { src: simpliML, caption: "Built and optimized predictive models using machine learning algorithms for automated system scaling." },
@@ -174,9 +224,8 @@ const certificateGroups: AlbumGroup[] = [
   {
     id: "wscube",
     title: "WsCube Tech Development",
+    section: "Technical & Honors",
     category: "Full Stack & Version Control",
-    description: "Deep dive into Full Stack development cycles and advanced Git/GitHub version control workflows.",
-    whyDevOps: "Core DevOps foundations: mastery of the full software development lifecycle (SDLC) and sophisticated CI/CD repository management.",
     coverImage: wsFullStack,
     images: [
       { src: wsFullStack, caption: "Comprehensive end-to-end full-stack development mastery covering both frontend and backend logic." },
@@ -187,9 +236,8 @@ const certificateGroups: AlbumGroup[] = [
   {
     id: "others",
     title: "Institutional Recognitions",
+    section: "Technical & Honors",
     category: "Specialized Honors",
-    description: "Key technical recognitions from Yashoda AI and Bodh Script technical clubs.",
-    whyDevOps: "Demonstrates technical versatility, community leadership, and a commitment to the evolving technical ecosystem at LPU.",
     coverImage: yashoda1,
     images: [
       { src: yashoda1, caption: "National-level certification in AI literacy and ethical artificial intelligence deployment." },
@@ -197,6 +245,12 @@ const certificateGroups: AlbumGroup[] = [
     ],
     date: "2023 - 2024"
   }
+];
+
+const credentialSections: AlbumGroup["section"][] = [
+  "Oracle Cloud & AI",
+  "Academic & Research",
+  "Technical & Honors",
 ];
 
 export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: CertificatesModalProps) {
@@ -242,14 +296,15 @@ export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: C
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4 }}
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-50/95 dark:bg-black/95 backdrop-blur-3xl overflow-hidden"
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#050811]/95 backdrop-blur-3xl overflow-hidden"
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
         >
           <button
+            aria-label={activeAlbum ? "Close credential preview" : "Close credentials"}
             onClick={activeAlbum ? () => setActiveAlbum(null) : onClose}
-            className="fixed top-4 right-4 sm:top-8 sm:right-8 p-3 sm:p-4 bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/20 rounded-full backdrop-blur-xl transition-all text-zinc-900 dark:text-white border border-black/10 dark:border-white/10 z-[10001] group"
+            className="fixed top-4 right-4 sm:top-8 sm:right-8 p-3 sm:p-4 bg-white/10 hover:bg-white/20 rounded-full backdrop-blur-xl transition-all text-white border border-white/10 z-[10001] group"
           >
             <X className="w-6 h-6 sm:w-8 sm:h-8 group-hover:rotate-90 transition-transform duration-300" />
           </button>
@@ -260,90 +315,108 @@ export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: C
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-[10000] bg-slate-50/95 dark:bg-black/95 flex flex-col items-center"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="credential-preview-title"
+                className="fixed inset-0 z-[10000] bg-[#050811]/98 flex flex-col items-center"
                 onClick={(e) => {
                   if (e.target === e.currentTarget) setActiveAlbum(null);
                 }}
               >
                 <div
-                  className="w-full h-[15vh] flex flex-col items-center justify-center text-center px-6 pt-4"
+                  className="w-full min-h-[15dvh] max-h-[25dvh] shrink-0 flex flex-col items-center justify-center overflow-y-auto px-6 py-3 text-center"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <div className="flex flex-wrap items-center justify-center gap-3 mb-2">
-                    <p className="text-cyan-600 dark:text-cyan-400 font-bold uppercase tracking-[0.3em] text-[10px]">{activeAlbum.category}</p>
-                    <span className="w-1 h-1 bg-black/30 dark:bg-white/30 rounded-full shrink-0" />
-                    <p className="text-zinc-600 dark:text-gray-300 font-bold uppercase tracking-[0.2em] text-[10px]">{activeAlbum.date}</p>
+                    <p className="text-cyan-300 font-bold uppercase tracking-[0.3em] text-[10px]">{activeAlbum.category}</p>
+                    <span className="w-1 h-1 bg-white/30 rounded-full shrink-0" />
+                    <p className="text-slate-300 font-bold uppercase tracking-[0.2em] text-[10px]">{activeAlbum.date}</p>
                   </div>
-                  <h3 className="text-2xl md:text-5xl font-black text-zinc-900 dark:text-white leading-tight">{activeAlbum.title}</h3>
+                  <h3 id="credential-preview-title" className="max-w-5xl text-xl md:text-4xl font-black text-white leading-tight">{activeAlbum.title}</h3>
                 </div>
 
                 <div
-                  className="relative w-full h-[65vh] flex items-center justify-center group"
+                  className="relative w-full min-h-0 flex-1 flex items-center justify-center group"
                   onClick={(e) => e.stopPropagation()}
                 >
                   {activeAlbum.images.length > 1 && (
                     <>
                       <button
                         onClick={prevSlide}
-                        className="absolute left-4 md:left-8 z-10 p-5 bg-black/5 hover:bg-black/15 dark:bg-white/5 dark:hover:bg-white/15 rounded-full border border-black/10 dark:border-white/10 transition-all opacity-0 group-hover:opacity-100 hover:scale-110"
+                        aria-label="Previous certificate image"
+                        className="absolute left-4 md:left-8 z-10 p-4 bg-white/10 hover:bg-white/20 rounded-full border border-white/10 transition-all opacity-100 md:opacity-0 group-hover:opacity-100 hover:scale-110"
                       >
-                        <ChevronLeft className="w-8 h-8 text-zinc-900 dark:text-white" />
+                        <ChevronLeft className="w-7 h-7 text-white" />
                       </button>
                       <button
                         onClick={nextSlide}
-                        className="absolute right-4 md:right-8 z-10 p-5 bg-black/5 hover:bg-black/15 dark:bg-white/5 dark:hover:bg-white/15 rounded-full border border-black/10 dark:border-white/10 transition-all opacity-0 group-hover:opacity-100 hover:scale-110"
+                        aria-label="Next certificate image"
+                        className="absolute right-4 md:right-8 z-10 p-4 bg-white/10 hover:bg-white/20 rounded-full border border-white/10 transition-all opacity-100 md:opacity-0 group-hover:opacity-100 hover:scale-110"
                       >
-                        <ChevronRight className="w-8 h-8 text-zinc-900 dark:text-white" />
+                        <ChevronRight className="w-7 h-7 text-white" />
                       </button>
                     </>
                   )}
 
-                  <div className="relative w-full h-full flex items-center justify-center p-6 md:p-10">
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={currentSlide}
-                        initial={{ opacity: 0, scale: 0.98 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.98 }}
-                        transition={{ duration: 0.4 }}
-                        className="relative w-full h-full flex items-center justify-center"
-                      >
-                        <Image
-                          src={activeAlbum.images[currentSlide].src}
-                          alt={activeAlbum.title}
-                          className="object-contain w-full h-full rounded-xl shadow-[0_0_80px_rgba(0,0,0,0.1)] dark:shadow-[0_0_80px_rgba(0,0,0,0.5)] border border-black/5 dark:border-white/5 select-none"
-                          quality={100}
-                          priority
-                          onContextMenu={(e) => e.preventDefault()}
-                          onDragStart={(e) => e.preventDefault()}
-                        />
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
+                  {activeAlbum.images.length > 0 ? (
+                    <div className="relative w-full h-full flex items-center justify-center p-4 md:p-10">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={currentSlide}
+                          initial={{ opacity: 0, scale: 0.985 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.985 }}
+                          transition={{ duration: 0.3 }}
+                          className="relative w-full h-full flex items-center justify-center"
+                        >
+                          <Image
+                            src={activeAlbum.images[currentSlide].src}
+                            alt={`${activeAlbum.title} preview ${currentSlide + 1}`}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 90vw"
+                            className="object-contain rounded-xl border border-white/10 shadow-[0_24px_100px_rgba(0,0,0,0.55)] select-none"
+                            quality={100}
+                            priority
+                            onContextMenu={(e) => e.preventDefault()}
+                            onDragStart={(e) => e.preventDefault()}
+                          />
+                        </motion.div>
+                      </AnimatePresence>
+                    </div>
+                  ) : (
+                    <div className="mx-6 flex h-full max-w-2xl flex-col items-center justify-center rounded-[2rem] border border-cyan-300/20 bg-gradient-to-br from-slate-900/90 to-cyan-950/30 p-8 text-center shadow-[0_24px_100px_rgba(0,0,0,0.4)]">
+                      <Award className="mb-5 h-12 w-12 text-cyan-300" />
+                      <p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-200">Academic Recognition</p>
+                      <p className="mt-4 text-lg leading-relaxed text-slate-200">{activeAlbum.previewText}</p>
+                    </div>
+                  )}
                 </div>
 
                 <div
-                  className="w-full h-[20vh] flex flex-col items-center justify-center px-6 gap-6"
+                  className="w-full min-h-[7rem] max-h-[22dvh] shrink-0 flex flex-col items-center justify-center px-6 py-2"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <div className="flex items-center justify-center text-center w-full flex-grow">
-                    <motion.div
-                      key={currentSlide}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="px-10 py-5 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-2xl backdrop-blur-md max-w-4xl"
-                    >
-                      <p className="text-zinc-800 dark:text-gray-200 text-sm md:text-base font-bold italic tracking-wide flex items-center justify-center gap-4 drop-shadow-sm">
-                        <Info className="w-5 h-5 flex-shrink-0 text-cyan-600 dark:text-cyan-400" /> {activeAlbum.images[currentSlide].caption}
-                      </p>
-                    </motion.div>
-                  </div>
+                  {activeAlbum.images.length > 0 && (
+                    <div className="flex min-h-0 w-full flex-1 items-center justify-center overflow-y-auto text-center">
+                      <motion.div
+                        key={currentSlide}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="max-w-4xl rounded-2xl border border-white/10 bg-white/5 px-5 py-3 backdrop-blur-md md:px-8"
+                      >
+                        <p className="flex items-center justify-center gap-3 text-xs font-medium leading-relaxed text-slate-200 md:text-sm">
+                          <Info className="h-4 w-4 shrink-0 text-cyan-300" />
+                          {activeAlbum.images[currentSlide].caption}
+                        </p>
+                      </motion.div>
+                    </div>
+                  )}
 
-                  <div className="flex gap-3 pb-8">
+                  {activeAlbum.images.length > 1 && <div className="flex shrink-0 gap-3 py-2">
                     {activeAlbum.images.map((_, i) => (
-                      <div key={i} className={`h-1.5 rounded-full transition-all duration-500 ${i === currentSlide ? "w-12 bg-cyan-600 dark:bg-cyan-400" : "w-4 bg-black/10 dark:bg-white/10"}`} />
+                      <div key={i} className={`h-1.5 rounded-full transition-all duration-500 ${i === currentSlide ? "w-10 bg-cyan-300" : "w-3 bg-white/20"}`} />
                     ))}
-                  </div>
+                  </div>}
                 </div>
               </motion.div>
             )}
@@ -357,84 +430,86 @@ export default function CertificatesModal({ isOpen, onClose, initialAlbumId }: C
             }}
           >
             <div className="w-full max-w-7xl mx-auto">
-              <div className="text-center mb-24">
+              <div className="mb-16 text-center">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="inline-flex items-center gap-3 px-6 py-2 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-full mb-8"
+                  className="mb-7 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-5 py-2"
                 >
-                  <LayoutGrid className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
-                  <span className="text-xs font-bold text-zinc-600 dark:text-gray-300 uppercase tracking-[0.3em]">Verified Engineering Portfolio</span>
+                  <LayoutGrid className="h-4 w-4 text-cyan-300" />
+                  <span className="text-xs font-bold uppercase tracking-[0.25em] text-slate-300">Verified Credentials</span>
                 </motion.div>
-                <h2 className="text-6xl md:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-700 dark:from-cyan-400 dark:to-blue-500 mb-6 drop-shadow-2xl uppercase tracking-tighter">
+                <h2 className="mb-5 text-5xl font-black uppercase tracking-tighter text-transparent drop-shadow-2xl bg-clip-text bg-gradient-to-r from-cyan-200 to-sky-400 md:text-8xl">
                   Certificates
                 </h2>
-                <p className="text-zinc-600 dark:text-gray-400 text-lg md:text-2xl font-medium tracking-wide">
-                  Advanced Certifications & Technical Recognitions
+                <p className="mx-auto max-w-2xl text-base font-medium tracking-wide text-slate-400 md:text-xl">
+                  Professional certifications, research recognition, and academic honors.
                 </p>
               </div>
 
-              <section aria-label="Featured credentials" className="mb-14">
-                <h3 className="text-2xl md:text-3xl font-bold text-zinc-900 dark:text-white mb-6 text-center">
-                  Featured Credentials
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
-                  {[
-                    "Oracle Cloud Infrastructure 2025 Certified Data Science Professional",
-                    "Oracle Cloud Database Services 2025 Certified Professional",
-                    "Oracle Agentic AI Certified Foundations Associate",
-                    "Certificate of Merit ('O' Grade, 90%+) — DSA Accelerator Program, LPU",
-                  ].map((credential) => (
-                    <div key={credential} className="flex items-start gap-3 p-5 rounded-2xl border border-cyan-500/20 bg-black/5 dark:bg-white/5 text-zinc-800 dark:text-gray-200 font-semibold leading-relaxed">
-                      <CheckCircle2 className="w-5 h-5 shrink-0 text-cyan-600 dark:text-cyan-400" />
-                      {credential}
-                    </div>
-                  ))}
-                </div>
-              </section>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 pb-32">
-                {certificateGroups.map((group, idx) => (
-                  <motion.div
-                    key={group.id}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: idx * 0.1 }}
-                    onClick={() => {
-                      setActiveAlbum(group);
-                      setCurrentSlide(0);
-                    }}
-                    className="group relative cursor-pointer"
-                  >
-                    <div className="relative aspect-[4/3] rounded-[2.5rem] overflow-hidden border border-zinc-400 dark:border-white/10 bg-gray-100 dark:bg-black transition-all duration-500 group-hover:border-cyan-500/60 group-hover:shadow-[0_0_50px_rgba(0,255,255,0.2)] dark:group-hover:shadow-[0_0_50px_rgba(0,255,255,0.3)] group-hover:-translate-y-2 mb-6">
-                      <Image
-                        src={group.coverImage}
-                        alt={group.title}
-                        fill
-                        className="object-cover opacity-80 dark:opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 select-none"
-                        onContextMenu={(e) => e.preventDefault()}
-                        onDragStart={(e) => e.preventDefault()}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-
-                      <div className="absolute top-6 right-6 px-4 py-2 bg-white/90 dark:bg-black/60 backdrop-blur-md rounded-2xl border border-black/10 dark:border-white/10 text-[10px] font-black text-zinc-900 dark:text-white uppercase tracking-widest z-10 whitespace-nowrap">
-                        {group.images.length} IMAGES
-                      </div>
-                    </div>
-
-                    <div className="px-4">
-                      <h3 className="text-xl md:text-2xl font-bold text-zinc-900 dark:text-white mb-2 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors uppercase tracking-tight">{group.title}</h3>
-                      <p className="text-zinc-600 dark:text-gray-400 text-xs md:text-sm font-bold tracking-widest uppercase mb-4">{group.category}</p>
-                      <div className="flex items-center justify-between text-xs font-bold text-zinc-500 dark:text-gray-500">
-                        <span>{group.date}</span>
-                        <div className="flex items-center gap-1 text-cyan-600 dark:text-cyan-400 group-hover:translate-x-1 transition-transform">
-                          VIEW <ChevronRight className="w-4 h-4" />
+              {credentialSections.map((section) => (
+                <section key={section} aria-label={section} className="mb-14 last:mb-24">
+                  <div className="mb-6 flex items-end justify-between gap-4 border-b border-white/10 pb-4">
+                    <h3 className="text-2xl font-black tracking-tight text-white md:text-3xl">{section}</h3>
+                    <span className="shrink-0 text-xs font-semibold uppercase tracking-widest text-slate-500">
+                      {certificateGroups.filter((group) => group.section === section).length} credentials
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {certificateGroups.filter((group) => group.section === section).map((group, idx) => (
+                      <motion.button
+                        key={group.id}
+                        type="button"
+                        aria-label={`Open ${group.title} preview`}
+                        initial={{ opacity: 0, y: 22 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.15 }}
+                        transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.24) }}
+                        onClick={() => {
+                          setActiveAlbum(group);
+                          setCurrentSlide(0);
+                        }}
+                        className="group block w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-4 focus-visible:ring-offset-[#050811]"
+                      >
+                        <div className="glass-card relative mb-5 aspect-[4/3] overflow-hidden rounded-[1.75rem] transition duration-500 group-hover:-translate-y-1 group-hover:border-cyan-300/40 group-hover:shadow-[0_20px_55px_rgba(0,0,0,0.35)]">
+                          {group.coverImage ? (
+                            <Image
+                              src={group.coverImage}
+                              alt={group.title}
+                              fill
+                              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                              className="object-cover opacity-75 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
+                              onContextMenu={(e) => e.preventDefault()}
+                              onDragStart={(e) => e.preventDefault()}
+                            />
+                          ) : (
+                            <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/70 p-6 text-center">
+                              <Award className="mb-4 h-12 w-12 text-cyan-300" />
+                              <p className="text-xs font-bold uppercase tracking-[0.24em] text-cyan-200">Academic Merit</p>
+                              <p className="mt-2 text-2xl font-black text-white">O Grade · 90%+</p>
+                            </div>
+                          )}
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#050811]/95 via-[#050811]/10 to-transparent" />
+                          <span className="absolute right-4 top-4 rounded-full border border-white/15 bg-slate-950/80 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-cyan-100 backdrop-blur-md">
+                            {group.images.length > 0 ? `${group.images.length} ${group.images.length === 1 ? "image" : "images"}` : "Details"}
+                          </span>
+                          <span className="absolute bottom-5 left-5 right-5 text-xs font-semibold uppercase tracking-[0.18em] text-slate-300">{group.category}</span>
                         </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
+
+                        <div className="px-1">
+                          <h4 className="mb-2 text-lg font-bold leading-snug text-slate-100 transition-colors group-hover:text-cyan-200 md:text-xl">{group.title}</h4>
+                          <div className="flex items-center justify-between gap-3 text-xs font-semibold text-slate-500">
+                            <span>{group.date}</span>
+                            <span className="flex shrink-0 items-center gap-1 text-cyan-300 transition-transform group-hover:translate-x-1">
+                              VIEW <ChevronRight className="h-4 w-4" />
+                            </span>
+                          </div>
+                        </div>
+                      </motion.button>
+                    ))}
+                  </div>
+                </section>
+              ))}
             </div>
           </div>
         </motion.div>
